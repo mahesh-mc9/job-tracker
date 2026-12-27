@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 300" role="img" aria-labelledby="title">
+<title id="title">Local Job Tracker — Find openings. Track applications.</title>
+<defs>
+  <linearGradient id="bg" x2="1" y2=".5"><stop stop-color="#0c1837"/><stop offset=".6" stop-color="#233477"/><stop offset="1" stop-color="#5534af"/></linearGradient>
+  <pattern id="dots" width="21" height="21" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="#fff" opacity=".18"/></pattern>
+</defs>
+<rect width="1080" height="300" rx="24" fill="url(#bg)"/>
+<path d="M540 0H1080V300H540Z" fill="url(#dots)"/>
+<g font-family="Segoe UI,Arial,sans-serif">
+  <rect x="49" y="43" width="40" height="6" rx="3" fill="#58e8c1"/>
+  <text x="49" y="123" fill="#fff" font-size="60" font-weight="700" letter-spacing="-2">Local Job Tracker</text>
+  <text x="51" y="169" fill="#d4e1ff" font-size="25">Find openings. Track applications.</text>
+  <g font-size="17" font-weight="600" text-anchor="middle">
+    <rect x="50" y="212" width="112" height="39" rx="19" fill="#ffda83"/><text x="106" y="238" fill="#4a2d09">Python</text>
+    <rect x="175" y="212" width="107" height="39" rx="19" fill="#71efcc"/><text x="228" y="238" fill="#083d3b">Excel</text>
+    <rect x="295" y="212" width="148" height="39" rx="19" fill="#9cdcff"/><text x="369" y="238" fill="#102d62">Telegram</text>
+  </g>
+  <g transform="translate(632 40)">
+    <rect x="9" y="12" width="370" height="220" rx="18" fill="#111b50" opacity=".55"/>
+    <rect width="370" height="220" rx="18" fill="#fff"/>
+    <text x="25" y="42" font-size="22" font-weight="700" fill="#17244c">My applications</text>
+    <path d="M24 61H346M24 111H346M24 161H346" stroke="#dce3ef"/>
+    <g font-size="17" fill="#27365a"><text x="25" y="92">Data Analyst</text><text x="25" y="142">Support Lead</text><text x="25" y="192">UX Designer</text></g>
+    <g font-size="14" font-weight="700" text-anchor="middle">
+      <rect x="234" y="72" width="110" height="29" rx="14" fill="#c4fae6"/><text x="289" y="92" fill="#076545">New</text>
+      <rect x="234" y="122" width="110" height="29" rx="14" fill="#dceaff"/><text x="289" y="142" fill="#2145a6">Applied</text>
+      <rect x="234" y="172" width="110" height="29" rx="14" fill="#ffebbe"/><text x="289" y="192" fill="#844401">Interview</text>
+    </g>
+  </g>
+</g>
+</svg>

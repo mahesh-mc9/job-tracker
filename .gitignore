@@ -1,0 +1,22 @@
+# secrets - never commit
+telegram_config.json
+
+# data + logs
+master_jobs.json
+master_jobs.backup.json
+raw_jobs.json
+run_history.json
+*.xlsx
+*.log
+*_log.txt
+latest_digest.txt
+digest_history.txt
+__pycache__/
+.run.lock
+baseline.txt
+
+.venv/
+.env
+*.local.json
+data/
+*.pyc

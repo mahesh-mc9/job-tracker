@@ -1,0 +1,235 @@
+{
+  "_comment": "SAP ABAP profile. Copy to ../profile.json, or run with JOB_PROFILE=profiles/<file>.",
+  "name": "SAP ABAP",
+  "output": {
+    "master_workbook": "SAP_ABAP_Jobs_MASTER.xlsx",
+    "daily_prefix": "SAP_ABAP_Daily"
+  },
+  "search": {
+    "keywords": [
+      "SAP ABAP",
+      "SAP ABAP Developer",
+      "SAP HANA ABAP",
+      "SAP Fiori",
+      "S/4HANA ABAP",
+      "SAP Technical Consultant",
+      "ABAP on HANA",
+      "SAP ABAP OO"
+    ],
+    "keywords_lite": [
+      "SAP ABAP",
+      "SAP HANA",
+      "S/4HANA"
+    ],
+    "deep_locations": [
+      "India",
+      "Bengaluru",
+      "Pune",
+      "Hyderabad",
+      "Chennai",
+      "Mumbai",
+      "Noida",
+      "United States"
+    ],
+    "wide_locations": [
+      "Germany",
+      "Munich",
+      "United Kingdom",
+      "France",
+      "Italy",
+      "Spain",
+      "Netherlands",
+      "Sweden",
+      "Switzerland",
+      "Austria",
+      "Belgium",
+      "Denmark",
+      "Poland",
+      "Czechia",
+      "Romania",
+      "Hungary",
+      "Portugal",
+      "Ireland",
+      "Finland",
+      "Norway",
+      "Turkey",
+      "Canada",
+      "Mexico",
+      "Brazil",
+      "Singapore",
+      "Malaysia",
+      "Japan",
+      "South Korea",
+      "China",
+      "Taiwan",
+      "Thailand",
+      "Vietnam",
+      "Indonesia",
+      "Philippines",
+      "Australia",
+      "New Zealand",
+      "United Arab Emirates",
+      "Saudi Arabia",
+      "Qatar",
+      "Israel",
+      "Egypt",
+      "South Africa",
+      "Morocco"
+    ],
+    "max_pages": 10,
+    "max_pages_wide": 4,
+    "dead_pages": 2,
+    "req_delay": [
+      0.35,
+      0.8
+    ],
+    "workers": 12
+  },
+  "relevance": {
+    "_comment": "core = the product and its spellings; ecosystem = tools only seen alongside it; context = the broader domain.",
+    "core": "(\\bsap\\b.{0,20}\\babap\\b|\\babap\\b|\\bsap\\s*hana\\b|\\bs/?4\\s*hana\\b)",
+    "ecosystem": "(\\bfiori\\b|\\bui5\\b|\\bcds\\s*views?\\b|\\bbapi\\b|\\bidoc\\b|\\bbadi\\b|\\brfc\\b|\\bodata\\b|\\bbtp\\b|\\bnetweaver\\b|\\bhana\\b)",
+    "context": "(\\bsap\\b|\\berp\\b|\\bmm\\b|\\bsd\\b|\\bfico\\b|\\bmodule\\b)",
+    "verdicts": {
+      "core": "Core SAP ABAP",
+      "jd": "SAP ABAP (JD)",
+      "adjacent": "SAP adjacent",
+      "unrelated": "Unrelated"
+    }
+  },
+  "roles": {
+    "_comment": "First matching family wins - distinct functions before broad ones.",
+    "fallback": "Other / General SAP",
+    "families": [
+      {
+        "label": "Administrator / Basis",
+        "title": [
+          "\\bbasis\\b",
+          "\\badmin(istrator)?\\b",
+          "\\binfrastructur"
+        ],
+        "description": [
+          "\\bsap basis\\b"
+        ]
+      },
+      {
+        "label": "Support / AMS",
+        "title": [
+          "\\bsupport\\b",
+          "\\bhelp\\s?desk\\b",
+          "\\bl[123]\\s*support\\b",
+          "\\bams\\b",
+          "\\bproduction support\\b"
+        ],
+        "description": [
+          "\\bincident management\\b"
+        ]
+      },
+      {
+        "label": "QA / Testing",
+        "title": [
+          "\\btest(er|ing)?\\b",
+          "\\bqa\\b",
+          "\\bsdet\\b",
+          "\\bquality assurance\\b"
+        ],
+        "description": []
+      },
+      {
+        "label": "Business Analyst",
+        "title": [
+          "\\bbusiness analyst\\b",
+          "\\bfunctional analyst\\b"
+        ],
+        "description": []
+      },
+      {
+        "label": "Architect",
+        "title": [
+          "\\barchitect\\b"
+        ],
+        "description": [
+          "\\barchitect\\b"
+        ]
+      },
+      {
+        "label": "Data / Migration",
+        "title": [
+          "\\bmigration\\b",
+          "\\betl\\b",
+          "\\bdata engineer\\b"
+        ],
+        "description": []
+      },
+      {
+        "label": "Developer / ABAP",
+        "title": [
+          "\\bdevelop",
+          "\\babap\\b",
+          "\\bprogrammer\\b",
+          "\\bsoftware engineer\\b",
+          "\\btechnical consultant\\b"
+        ],
+        "description": [
+          "\\babap\\b",
+          "\\bcds\\s*views?\\b"
+        ]
+      },
+      {
+        "label": "Consultant / Functional",
+        "title": [
+          "\\bconsultant\\b",
+          "\\bfunctional\\b",
+          "\\bspecialist\\b"
+        ],
+        "description": []
+      },
+      {
+        "label": "Lead / Manager",
+        "title": [
+          "\\blead\\b",
+          "\\bmanager\\b",
+          "\\bhead\\b",
+          "\\bdirector\\b",
+          "\\bscrum master\\b"
+        ],
+        "description": []
+      }
+    ]
+  },
+  "skills": {
+    "_comment": "Shown in the Key Skills column.",
+    "terms": [
+      "ABAP",
+      "HANA",
+      "Fiori",
+      "UI5",
+      "CDS",
+      "OData",
+      "BAPI",
+      "IDoc",
+      "BAdI",
+      "RFC",
+      "Workflow",
+      "S/4HANA",
+      "BTP",
+      "NetWeaver",
+      "Smartforms",
+      "ALV",
+      "OOABAP",
+      "RAP",
+      "AMDP"
+    ]
+  },
+  "filters": {
+    "min_years": 3,
+    "direct_reach_score": 55,
+    "min_country_rows": 5,
+    "min_role_rows": 3
+  },
+  "housekeeping": {
+    "keep_daily_days": 21,
+    "drop_text_after_days": 90,
+    "max_log_mb": 5
+  }
+}

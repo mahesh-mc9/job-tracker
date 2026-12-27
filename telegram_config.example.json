@@ -1,0 +1,6 @@
+{
+  "bot_token": "PUT-YOUR-BOT-TOKEN-HERE",
+  "chat_id": "",
+  "enabled": false,
+  "_note": "Copy this to telegram_config.json and fill in. That file is git-ignored. Never commit a real token."
+}

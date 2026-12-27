@@ -1,0 +1,291 @@
+{
+  "_comment": "Everything domain-specific lives here. Change these values to track a different skill - the Python code never needs editing. Ready-made examples are in profiles/.",
+  "name": "Teamcenter",
+  "output": {
+    "master_workbook": "Teamcenter_Jobs_MASTER.xlsx",
+    "daily_prefix": "Teamcenter_Daily"
+  },
+  "search": {
+    "_comment": "deep_locations get every keyword at full depth; wide_locations get keywords_lite at shallower depth.",
+    "keywords": [
+      "Teamcenter",
+      "Teamcenter Developer",
+      "PLM Teamcenter",
+      "Teamcenter ITK",
+      "Teamcenter Customization",
+      "Siemens Teamcenter",
+      "Teamcenter Consultant",
+      "Teamcenter Administrator"
+    ],
+    "keywords_lite": [
+      "Teamcenter",
+      "PLM Teamcenter",
+      "Siemens Teamcenter"
+    ],
+    "deep_locations": [
+      "India",
+      "Bengaluru",
+      "Pune",
+      "Hyderabad",
+      "Chennai",
+      "Mumbai",
+      "Noida",
+      "United States"
+    ],
+    "wide_locations": [
+      "Germany",
+      "Munich",
+      "United Kingdom",
+      "France",
+      "Italy",
+      "Spain",
+      "Netherlands",
+      "Sweden",
+      "Switzerland",
+      "Austria",
+      "Belgium",
+      "Denmark",
+      "Poland",
+      "Czechia",
+      "Romania",
+      "Hungary",
+      "Portugal",
+      "Ireland",
+      "Finland",
+      "Norway",
+      "Turkey",
+      "Canada",
+      "Mexico",
+      "Brazil",
+      "Singapore",
+      "Malaysia",
+      "Japan",
+      "South Korea",
+      "China",
+      "Taiwan",
+      "Thailand",
+      "Vietnam",
+      "Indonesia",
+      "Philippines",
+      "Australia",
+      "New Zealand",
+      "United Arab Emirates",
+      "Saudi Arabia",
+      "Qatar",
+      "Israel",
+      "Egypt",
+      "South Africa",
+      "Morocco"
+    ],
+    "max_pages": 10,
+    "max_pages_wide": 4,
+    "dead_pages": 2,
+    "req_delay": [
+      0.35,
+      0.8
+    ],
+    "workers": 12
+  },
+  "relevance": {
+    "_comment": "Case-insensitive regex. core = the product and its spelling variants; ecosystem = tools only seen alongside it; context = the broader domain.",
+    "core": "(teamcenter|team\\s*-?\\s*center|team\\s*-?\\s*centre|\\btcue\\b|\\btc\\s*ua\\b|\\btc\\s*unified\\b|\\btcra\\b)",
+    "ecosystem": "(\\bitk\\b|\\bbmide\\b|active\\s*workspace|\\bawc\\b|\\brac\\b|rich\\s*client|\\bt4s\\b|\\bt4ea\\b|\\bt4x\\b|dispatcher|\\btcxml\\b|\\bplmxml\\b|siemens\\s*(digital\\s*industries|plm)|\\bnx\\b|\\bsolid\\s*edge\\b|\\bpolarion\\b|\\bcapital\\b|\\bsimcenter\\b)",
+    "context": "(\\bplm\\b|product\\s*lifecycle|\\bbom\\b|bill\\s*of\\s*material|engineering\\s*change|\\becn\\b|\\beco\\b|\\becr\\b|cad\\s*integration|product\\s*data\\s*management|\\bpdm\\b)",
+    "verdicts": {
+      "core": "Core Teamcenter",
+      "jd": "Teamcenter (JD)",
+      "adjacent": "PLM adjacent",
+      "unrelated": "Unrelated",
+      "tool_user": "Uses Teamcenter (not a TC role)"
+    },
+    "tool_user_titles": "(mechanical|design engineer|\\bnpi\\b|manufacturing|production engineer|process engineer|project engineer|quality engineer|\\bcad\\b|drafts?(man|person)|configuration management|document control|structural|electrical engineer|presales|pre-sales|sales engineer|account (manager|executive)|delivery operations|program manager)",
+    "_comment_tool_user": "Titles where the product is merely a tool the person uses, not the job itself. Matched only when the product is absent from the title - a Mechanical Engineer who uses Teamcenter is not a Teamcenter role."
+  },
+  "roles": {
+    "_comment": "First family whose title patterns match wins, so list distinct functions before broad ones.",
+    "families": [
+      {
+        "label": "Administrator / Infra",
+        "title": [
+          "\\badmin(istrator)?\\b",
+          "\\bbasis\\b",
+          "\\binfrastructur",
+          "\\bdevops\\b",
+          "\\bsystem engineer\\b",
+          "\\binstallation\\b",
+          "\\bdeployment engineer\\b",
+          "\\bsre\\b",
+          "\\bplatform engineer\\b",
+          "\\bcloud engineer\\b"
+        ],
+        "description": [
+          "\\bteamcenter admin",
+          "\\benvironment (setup|management)\\b"
+        ]
+      },
+      {
+        "label": "Support / AMS",
+        "title": [
+          "\\bsupport\\b",
+          "\\bhelp\\s?desk\\b",
+          "\\bl[123]\\s*support\\b",
+          "\\bapplication (support|maintenance)\\b",
+          "\\bams\\b",
+          "\\bservice desk\\b",
+          "\\bproduction support\\b"
+        ],
+        "description": [
+          "\\bticket(s|ing)?\\b.*\\bsla\\b",
+          "\\bincident management\\b"
+        ]
+      },
+      {
+        "label": "QA / Testing",
+        "title": [
+          "\\btest(er|ing)?\\b",
+          "\\bqa\\b",
+          "\\bquality (assurance|engineer)\\b",
+          "\\bautomation test",
+          "\\bsdet\\b",
+          "\\bvalidation engineer\\b"
+        ],
+        "description": []
+      },
+      {
+        "label": "Business Analyst",
+        "title": [
+          "\\bbusiness analyst\\b",
+          "\\bba\\b",
+          "\\bfunctional analyst\\b",
+          "\\bprocess analyst\\b",
+          "\\brequirements? analyst\\b"
+        ],
+        "description": []
+      },
+      {
+        "label": "Architect",
+        "title": [
+          "\\barchitect\\b",
+          "\\bsolution design\\b",
+          "\\btechnical design authority\\b"
+        ],
+        "description": [
+          "\\barchitect\\b",
+          "\\bsolution architecture\\b"
+        ]
+      },
+      {
+        "label": "Data / Migration",
+        "title": [
+          "\\bmigration\\b",
+          "\\bdata (engineer|migration|conversion)\\b",
+          "\\betl\\b",
+          "\\bintegration (engineer|specialist|developer)\\b"
+        ],
+        "description": [
+          "\\blegacy (data )?migration\\b"
+        ]
+      },
+      {
+        "label": "Developer / Customization",
+        "title": [
+          "\\bdevelop",
+          "\\bprogrammer\\b",
+          "\\bsoftware engineer\\b",
+          "\\bcustomi[sz]ation\\b",
+          "\\bitk\\b",
+          "\\bc\\+\\+\\b",
+          "\\bfull\\s?stack\\b",
+          "\\bapplication engineer\\b",
+          "\\bengineer\\b.*\\bplm\\b",
+          "\\bcoder\\b",
+          "\\bcustom software\\b",
+          "\\bsenior engineer\\b",
+          "\\bengr\\b",
+          "\\bsoftware eng",
+          "\\.net\\b",
+          "\\bjava\\b"
+        ],
+        "description": [
+          "\\bitk\\b",
+          "\\bbmide\\b",
+          "\\bserver customization\\b",
+          "\\brich client\\b",
+          "\\bcustomi[sz]ation\\b"
+        ]
+      },
+      {
+        "label": "Consultant / Functional",
+        "title": [
+          "\\bconsultant\\b",
+          "\\bfunctional\\b",
+          "\\bimplementation\\b",
+          "\\bspecialist\\b",
+          "\\bexpert\\b",
+          "\\bsme\\b",
+          "\\badvisor\\b"
+        ],
+        "description": []
+      },
+      {
+        "label": "Lead / Manager",
+        "title": [
+          "\\blead\\b",
+          "\\bmanager\\b",
+          "\\bhead\\b",
+          "\\bdirector\\b",
+          "\\bscrum master\\b",
+          "\\bproject manager\\b",
+          "\\bprogram manager\\b",
+          "\\bdelivery manager\\b",
+          "\\bteam lead\\b",
+          "\\bsupervisor\\b"
+        ],
+        "description": []
+      }
+    ],
+    "fallback": "Other / General PLM"
+  },
+  "skills": {
+    "_comment": "Shown in the Key Skills column when present in a description.",
+    "terms": [
+      "ITK",
+      "BMIDE",
+      "C++",
+      "Java",
+      "RAC",
+      "AWC",
+      "Active Workspace",
+      "SOA",
+      "T4S",
+      "T4EA",
+      "NX",
+      "Dispatcher",
+      "Workflow",
+      "BOM",
+      "Change Management",
+      "TCL",
+      "Perl",
+      "Python",
+      "SQL",
+      "Oracle",
+      "Migration",
+      "Upgrade",
+      "Polarion"
+    ]
+  },
+  "filters": {
+    "min_years": 3,
+    "direct_reach_score": 55,
+    "min_country_rows": 5,
+    "min_role_rows": 3,
+    "include_adjacent": false,
+    "include_tool_users": false,
+    "_comment": "include_adjacent/include_tool_users: keep these out of the main sheets. They still appear in All Jobs and Filtered Out."
+  },
+  "housekeeping": {
+    "keep_daily_days": 21,
+    "drop_text_after_days": 90,
+    "max_log_mb": 5
+  }
+}

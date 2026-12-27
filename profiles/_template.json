@@ -1,0 +1,25 @@
+{
+  "name": "Customer Support",
+  "search": {
+    "keywords": ["Customer Support", "Help Desk"],
+    "deep_locations": ["London"],
+    "wide_locations": ["Ireland"],
+    "keywords_lite": ["Customer Support"],
+    "max_pages": 2,
+    "max_pages_wide": 1,
+    "workers": 2,
+    "req_delay": [1, 2]
+  },
+  "relevance": {
+    "core": "customer support|help[ -]?desk|customer service",
+    "context": "ticketing|troubleshooting"
+  },
+  "roles": {
+    "families": [
+      {"label": "Team Lead", "title": ["lead|manager"], "description": ["manage a team"]},
+      {"label": "Support", "title": ["support|desk|service"]}
+    ]
+  },
+  "skills": {"terms": ["Zendesk", "Freshdesk", "Excel"]},
+  "filters": {"min_years": 0, "include_adjacent": false}
+}
