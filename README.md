@@ -1,47 +1,33 @@
-![Local Job Tracker — Find openings. Track applications.](docs/banner.svg)
+![Local Job Tracker. Your search, saved in one workbook.](docs/cover.png)
 
 <div align="center">
 
-[**Download ZIP**](https://github.com/mahesh-mc9/job-tracker/archive/refs/heads/main.zip) · [**First search**](#-your-first-search) · [**Telegram alerts**](TELEGRAM.md) · [**Schedule updates**](SETUP.md#optional-scheduling)
+**[Download ZIP ↓](https://github.com/mahesh-mc9/job-tracker/archive/refs/heads/main.zip)** &nbsp; · &nbsp; [Start here](#your-first-search) &nbsp; · &nbsp; [Change my search](#make-it-yours) &nbsp; · &nbsp; [Telegram guide](TELEGRAM.md)
 
 </div>
 
 # Local Job Tracker
 
-Choose job titles and locations, then run one command to turn public LinkedIn listings into an Excel workbook. The tracker remembers jobs you’ve seen and keeps your application notes between updates.
+Ever opened a job listing and wondered, *“Did I already apply for this one?”*
 
-🟢 **Runs on your computer** · 🟣 **No coding required** · 🔵 **Optional Telegram delivery**
+Choose the roles and places you care about. Local Job Tracker searches public LinkedIn listings, marks newly seen jobs and keeps your application notes in an Excel workbook on your computer.
 
-## 📋 What you’ll get
+![Choose roles and places, run the search, then review the results and update your notes.](docs/steps.png)
 
-Here’s a simplified example with fictional jobs. The tracker fills in job details. You fill in the last three columns.
+## Your first search
 
-| Job Title | Company | Location | Applied | Response | Notes |
-|---|---|---|---|---|---|
-| Data Analyst | Maple Studio | Toronto | | | 🟢 Review today |
-| Reporting Analyst | Harbor Labs | Toronto | Yes | Pending | 🔵 Follow up Friday |
-| Data Analyst | Elm Works | Ottawa | Yes | Interview | 🟡 Prepare portfolio |
+**New to Python?** You can try the included search for data and reporting analysts in Toronto before changing a single setting. You’ll need a computer, an internet connection and [Python 3.10 or newer](https://www.python.org/downloads/). No Git, LinkedIn login or Telegram account is needed.
 
-The **master workbook** keeps your history. A **daily workbook** highlights new jobs and open leads. A **text summary** lets you catch up without opening a spreadsheet.
+1. **Install Python.** On Windows, select **Add Python to PATH** if the installer offers it.
+2. **[Download the ZIP](https://github.com/mahesh-mc9/job-tracker/archive/refs/heads/main.zip)** and extract it. Open the folder containing `README.md`, `profile.json` and `run_update.py`.
+3. **Open your operating system below.** Copy each command into the terminal and press **Enter**. Wait for each command to finish before running the next.
 
-## 🚀 Your first search
+<details>
+<summary><strong>🪟 Windows &nbsp; · &nbsp; Open the PowerShell instructions</strong></summary>
 
-### 1. Download and open the folder
+In File Explorer, click the folder’s address bar, type **powershell** and press **Enter**.
 
-1. Install [Python 3.10 or newer](https://www.python.org/downloads/). On Windows, select **Add Python to PATH** if offered.
-2. [Download the project ZIP](https://github.com/mahesh-mc9/job-tracker/archive/refs/heads/main.zip) and extract it. You don’t need Git.
-3. Open the extracted folder containing **README.md**, **profile.json** and **run_update.py**.
-
-> [!TIP]
-> You can try the starter search for **Data Analyst** and **Reporting Analyst** in **Toronto**. You won’t need a LinkedIn login, Telegram bot or Excel installation to generate the files.
-
-### 2. Set up Python once
-
-Choose your operating system. Run each line in order. The first command creates a private Python environment called `.venv` inside the project.
-
-#### 🪟 Windows
-
-In File Explorer, open the project folder. Click the address bar, type **powershell** and press **Enter**.
+**Set up once** — these commands create a project-only Python environment, install the Excel library and run two offline tests.
 
 ```powershell
 py -3 -m venv .venv
@@ -49,11 +35,25 @@ py -3 -m venv .venv
 .\.venv\Scripts\python.exe -m unittest -v
 ```
 
-If Windows doesn’t recognize **py**, use `python -m venv .venv` for the first line.
+If Windows doesn’t recognize `py`, use `python -m venv .venv` for the first command.
 
-#### 🍎 macOS or 🐧 Linux
+**Look for `OK`**, then check the selected search and run it.
 
-Open Terminal. Type `cd ` with a trailing space, drag the project folder into Terminal and press **Enter**.
+```powershell
+.\.venv\Scripts\python.exe settings.py
+.\.venv\Scripts\python.exe -X utf8 run_update.py
+```
+
+**Next time**, open PowerShell in this same folder and repeat just the last command.
+
+</details>
+
+<details>
+<summary><strong>🍎 macOS &nbsp; / &nbsp; 🐧 Linux &nbsp; · &nbsp; Open the Terminal instructions</strong></summary>
+
+Open Terminal, type `cd ` including the space, drag the extracted folder into the window and press **Enter**.
+
+**Set up once** — create a project-only Python environment, install the Excel library and run two offline tests.
 
 ```sh
 python3 -m venv .venv
@@ -61,18 +61,46 @@ python3 -m venv .venv
 .venv/bin/python -m unittest -v
 ```
 
-**Look for OK** at the end. These tests use sample jobs and send no messages. If you see an error, check [setup and troubleshooting](SETUP.md#troubleshooting).
+**Look for `OK`**, then check the selected search and run it.
 
-### 3. Choose your roles and locations
+```sh
+.venv/bin/python settings.py
+.venv/bin/python -X utf8 run_update.py
+```
 
-For the starter search, skip to step 4. To customize it, make a copy of **profile.json** in the same folder and rename the copy **profile.local.json**. Open the copy in a plain-text editor. Replace its contents with this example and save.
+**Next time**, return to this directory and repeat just the last command.
+
+</details>
+
+> [!TIP]
+> The tests use fictional jobs. The live search begins when you run `run_update.py`. Wait for the final job counts. Seeing “Telegram disabled or not configured” is fine. If you get stuck, use the [troubleshooting guide](SETUP.md#troubleshooting).
+
+## Read your results
+
+After a successful starter search, open **data → jobs-Data_Analyst → Data_Analyst_MASTER.xlsx** in Excel or a compatible spreadsheet app. Select the **All Jobs** tab at the bottom.
+
+[![Example with fictional records. The tracker fills in job details. Four peach columns hold your application progress.](docs/workbook.png)](docs/workbook.png)
+
+**Try this first.** Pick a job, type “Review tomorrow” in **Notes**, save and close the workbook. The tracker reads your edits before it rebuilds the file. Use the same sheet for your edits so different copies of a job don’t conflict.
+
+| When you want to… | Open |
+| --- | --- |
+| Check which jobs you applied for | **Master workbook** → All Jobs → Applied |
+| See new jobs from the latest run | **Daily workbook** → New Today |
+| Catch up without a spreadsheet | **latest_digest.txt** in the same folder |
+
+The daily file is a snapshot. **Save your edits in the master workbook.** New means the tracker first saw the listing on this run. Check the employer’s posting before applying.
+
+## Make it yours
+
+Suppose you want to find nursing jobs in two cities. In the project folder, copy `profile.json` and name the copy **`profile.local.json`**. Open the copy in a plain-text editor, replace its contents with the example below and save it.
 
 ```json
 {
-  "name": "Finance Ireland",
+  "name": "Nursing Canada",
   "search": {
-    "keywords": ["Financial Analyst", "Budget Analyst"],
-    "deep_locations": ["Dublin", "Cork"],
+    "keywords": ["Registered Nurse", "Clinic Nurse"],
+    "deep_locations": ["Toronto", "Ottawa"],
     "max_pages": 2,
     "workers": 2,
     "req_delay": [1, 2]
@@ -80,67 +108,40 @@ For the starter search, skip to step 4. To customize it, make a copy of **profil
 }
 ```
 
-| Change this | What to enter |
-|---|---|
-| 🟣 **name** | A unique name for the search. This determines where your results are saved. |
-| 🟢 **keywords** | Job titles or skills, each in double quotes. |
-| 🔵 **deep_locations** | Cities, regions or countries. Every keyword is searched in each location. |
+- **`name`** gives this search its own folder. Pick a different name for each search history you want to keep separate.
+- **`keywords`** lists the titles or skills to search for. Keep the double quotes and commas.
+- **`deep_locations`** lists cities, regions or countries. The example searches both roles in both cities.
 
-Leave the other settings as shown for your first run. Save as plain text and check that the filename ends in **.json**, without an extra **.txt**.
+Run the two commands starting with the settings check in your [operating system instructions](#your-first-search). You should see **profile.local.json** and **jobs-Nursing_Canada**. If you still see Data Analyst, check that the editor didn’t add `.txt` to your filename.
 
-### 4. Run the search
+<details>
+<summary><strong>Prefer a ready-made profile? Browse five examples</strong></summary>
 
-Use the same terminal. The first command shows the selected profile and output folder. The second starts the live search.
+[Customer support](profiles/_template.json) · [Salesforce](profiles/salesforce.json) · [SAP ABAP](profiles/sap-abap.json) · [ServiceNow](profiles/servicenow.json) · [Teamcenter](profiles/teamcenter.json)
 
-**Windows**
+Copy the contents of one example into `profile.local.json`. The technology profiles cover many regions. Start with a short location list. If you change the profession, update the [advanced matching rules](MANUAL.md#advanced-matching) too.
 
-```powershell
-.\.venv\Scripts\python.exe settings.py
-.\.venv\Scripts\python.exe -X utf8 run_update.py
-```
+</details>
 
-**macOS and Linux**
+## Build a daily routine
 
-```sh
-.venv/bin/python settings.py
-.venv/bin/python -X utf8 run_update.py
-```
+| | Guide |
+| --- | --- |
+| **01 · Get a phone alert** | [Create your Telegram bot, find your chat and verify the destination](TELEGRAM.md) |
+| **02 · Run hands-free** | [Schedule morning and evening searches](SETUP.md#optional-scheduling) |
+| **03 · Refine matches** | [Group roles, adjust experience filters and track applications](MANUAL.md) |
 
-Wait for the final job counts. A message saying **Telegram disabled or not configured** is normal.
-
-### 5. Open your results
-
-Open **data** inside the project folder. For the starter search, look for these files after a successful run.
-
-```text
-data/
-└── jobs-Data_Analyst/
-    ├── Data_Analyst_MASTER.xlsx        ← Open this first
-    ├── Data_Analyst_Daily_…_AM.xlsx    ← Morning or afternoon snapshot
-    └── latest_digest.txt               ← Quick summary
-```
-
-For the finance example, open **jobs-Finance_Ireland** instead. Use Excel or a compatible spreadsheet app. Start on **All Jobs** and record your progress in **Applied**, **Applied On**, **Response** and **Notes**. Save and close the master workbook before the next run.
-
-> [!NOTE]
-> Next time, repeat step 4. The tracker normally runs once before 13:00 and once from 13:00 onward, in your local time. If you see “Skipping this run”, check the [repeat-run instructions](SETUP.md#troubleshooting).
-
-## 🧭 Where to go next
-
-| I want to… | Open |
-|---|---|
-| 📲 Receive files on my phone | [Telegram setup, from creating a bot to verifying the chat](TELEGRAM.md) |
-| ⏰ Run automatically | [Windows Task Scheduler and cron](SETUP.md#optional-scheduling) |
-| 🎯 Filter by experience or group roles | [Profile and workbook guide](MANUAL.md) |
-| 🧰 Try an existing search | [Customer support](profiles/_template.json) · [Salesforce](profiles/salesforce.json) · [SAP ABAP](profiles/sap-abap.json) · [ServiceNow](profiles/servicenow.json) · [Teamcenter](profiles/teamcenter.json) |
-| 🛠️ Fix an installation problem | [Troubleshooting](SETUP.md#troubleshooting) |
-| 🤝 Help improve the project | [Contributing](CONTRIBUTING.md) |
-
-The technology examples cover many regions. Start with a small location list. When adapting them, update their relevance rules as described in the [manual](MANUAL.md#advanced-matching).
+The tracker normally runs once before 13:00 and once from 13:00 onward, local time. If you see “Skipping this run”, [check the reason before repeating it](SETUP.md#troubleshooting).
 
 > [!IMPORTANT]
-> Keep your bot token, workbooks and job records private. Daily files can include contact details and personal notes. Check the Telegram destination before enabling delivery. Share the repository download link instead of zipping your working folder.
+> Workbooks can contain personal notes and contact details. If you enable Telegram, the daily workbook goes to the selected chat. Keep your bot token private and share the GitHub download link instead of zipping your working folder.
 
-Live searches require internet access. LinkedIn may change its public pages, limit requests or return incomplete results. Use this independent project only where permitted, respect site terms and verify openings with the employer.
+LinkedIn may limit requests, change its pages or return incomplete results. Use this independent project only where permitted and respect site terms.
 
-[MIT license](LICENSE) · [Report an issue](https://github.com/mahesh-mc9/job-tracker/issues)
+---
+
+<div align="center">
+
+[Report a problem](https://github.com/mahesh-mc9/job-tracker/issues) &nbsp; · &nbsp; [Contribute](CONTRIBUTING.md) &nbsp; · &nbsp; [MIT license](LICENSE) &nbsp; · &nbsp; [Back to top ↑](#local-job-tracker)
+
+</div>
