@@ -1,8 +1,8 @@
-![Local Job Tracker. Your search, saved in one workbook.](docs/cover.png)
+![Local Job Tracker. Your search, saved in one workbook.](docs/assets/cover.png)
 
 <div align="center">
 
-**[Download ZIP ↓](https://github.com/mahesh-mc9/job-tracker/archive/refs/heads/main.zip)** &nbsp; · &nbsp; [Start here](#your-first-search) &nbsp; · &nbsp; [Change my search](#make-it-yours) &nbsp; · &nbsp; [Telegram guide](TELEGRAM.md)
+**[Download ZIP ↓](https://github.com/mahesh-mc9/job-tracker/archive/refs/heads/main.zip)** &nbsp; · &nbsp; [Setup](docs/SETUP.md) &nbsp; · &nbsp; [Search & Excel](docs/MANUAL.md) &nbsp; · &nbsp; [Telegram](docs/TELEGRAM.md) &nbsp; · &nbsp; [Contribute](docs/CONTRIBUTING.md)
 
 </div>
 
@@ -12,7 +12,7 @@ Ever opened a job listing and wondered, *“Did I already apply for this one?”
 
 Choose the roles and places you care about. Local Job Tracker searches public LinkedIn listings, marks newly seen jobs and keeps your application notes in an Excel workbook on your computer.
 
-![Choose roles and places, run the search, then review the results and update your notes.](docs/steps.png)
+![Choose roles and places, run the search, then review the results and update your notes.](docs/assets/steps.png)
 
 ## Your first search
 
@@ -40,7 +40,7 @@ If Windows doesn’t recognize `py`, use `python -m venv .venv` for the first co
 **Look for `OK`**, then check the selected search and run it.
 
 ```powershell
-.\.venv\Scripts\python.exe settings.py
+.\.venv\Scripts\python.exe run_update.py --profile-info
 .\.venv\Scripts\python.exe -X utf8 run_update.py
 ```
 
@@ -64,7 +64,7 @@ python3 -m venv .venv
 **Look for `OK`**, then check the selected search and run it.
 
 ```sh
-.venv/bin/python settings.py
+.venv/bin/python run_update.py --profile-info
 .venv/bin/python -X utf8 run_update.py
 ```
 
@@ -73,13 +73,13 @@ python3 -m venv .venv
 </details>
 
 > [!TIP]
-> The tests use fictional jobs. The live search begins when you run `run_update.py`. Wait for the final job counts. Seeing “Telegram disabled or not configured” is fine. If you get stuck, use the [troubleshooting guide](SETUP.md#troubleshooting).
+> The tests use fictional jobs. The live search begins when you run `run_update.py`. Wait for the final job counts. Seeing “Telegram disabled or not configured” is fine. If you get stuck, use the [troubleshooting guide](docs/SETUP.md#troubleshooting).
 
 ## Read your results
 
 After a successful starter search, open **data → jobs-Data_Analyst → Data_Analyst_MASTER.xlsx** in Excel or a compatible spreadsheet app. Select the **All Jobs** tab at the bottom.
 
-[![Example with fictional records. The tracker fills in job details. Four peach columns hold your application progress.](docs/workbook.png)](docs/workbook.png)
+[![Example with fictional records. The tracker fills in job details. Four peach columns hold your application progress.](docs/assets/workbook.png)](docs/assets/workbook.png)
 
 **Try this first.** Pick a job, type “Review tomorrow” in **Notes**, save and close the workbook. The tracker reads your edits before it rebuilds the file. Use the same sheet for your edits so different copies of a job don’t conflict.
 
@@ -119,19 +119,31 @@ Run the two commands starting with the settings check in your [operating system 
 
 [Customer support](profiles/_template.json) · [Salesforce](profiles/salesforce.json) · [SAP ABAP](profiles/sap-abap.json) · [ServiceNow](profiles/servicenow.json) · [Teamcenter](profiles/teamcenter.json)
 
-Copy the contents of one example into `profile.local.json`. The technology profiles cover many regions. Start with a short location list. If you change the profession, update the [advanced matching rules](MANUAL.md#advanced-matching) too.
+Copy the contents of one example into `profile.local.json`. The technology profiles cover many regions. Start with a short location list. If you change the profession, update the [advanced matching rules](docs/MANUAL.md#advanced-matching) too.
 
 </details>
+
+## Where things live
+
+Most days you only need **profile.local.json**, **run_update.py** and **data/**. You can leave the code folders alone.
+
+| I want to… | Go to |
+| --- | --- |
+| Change a search | [profile.json](profile.json) for the starter or [profiles/](profiles/) for more examples. Edit your private copy in the top folder. |
+| Run a search | [run_update.py](run_update.py) in the top folder |
+| Find my results | **data/** on your computer after the first successful search |
+| Learn more | [Setup](docs/SETUP.md) · [Search & Excel](docs/MANUAL.md) · [Telegram](docs/TELEGRAM.md) |
+| Explore the code | [job_tracker/](job_tracker/) · [tests/](tests/) · [scripts/](scripts/) |
 
 ## Build a daily routine
 
 | | Guide |
 | --- | --- |
-| **01 · Get a phone alert** | [Create your Telegram bot, find your chat and verify the destination](TELEGRAM.md) |
-| **02 · Run hands-free** | [Schedule morning and evening searches](SETUP.md#optional-scheduling) |
-| **03 · Refine matches** | [Group roles, adjust experience filters and track applications](MANUAL.md) |
+| **01 · Get a phone alert** | [Create your Telegram bot, find your chat and verify the destination](docs/TELEGRAM.md) |
+| **02 · Run hands-free** | [Schedule morning and evening searches](docs/SETUP.md#optional-scheduling) |
+| **03 · Refine matches** | [Group roles, adjust experience filters and track applications](docs/MANUAL.md) |
 
-The tracker normally runs once before 13:00 and once from 13:00 onward, local time. If you see “Skipping this run”, [check the reason before repeating it](SETUP.md#troubleshooting).
+The tracker normally runs once before 13:00 and once from 13:00 onward, local time. If you see “Skipping this run”, [check the reason before repeating it](docs/SETUP.md#troubleshooting).
 
 > [!IMPORTANT]
 > Workbooks can contain personal notes and contact details. If you enable Telegram, the daily workbook goes to the selected chat. Keep your bot token private and share the GitHub download link instead of zipping your working folder.
@@ -142,6 +154,6 @@ LinkedIn may limit requests, change its pages or return incomplete results. Use 
 
 <div align="center">
 
-[Report a problem](https://github.com/mahesh-mc9/job-tracker/issues) &nbsp; · &nbsp; [Contribute](CONTRIBUTING.md) &nbsp; · &nbsp; [MIT license](LICENSE) &nbsp; · &nbsp; [Back to top ↑](#local-job-tracker)
+[Report a problem](https://github.com/mahesh-mc9/job-tracker/issues) &nbsp; · &nbsp; [Contribute](docs/CONTRIBUTING.md) &nbsp; · &nbsp; [MIT license](LICENSE) &nbsp; · &nbsp; [Back to top ↑](#local-job-tracker)
 
 </div>

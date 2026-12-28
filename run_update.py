@@ -7,21 +7,22 @@ Safe to run twice a day: jobs already seen keep their original first-seen stamp,
 get a refreshed last-seen, and only genuinely new postings are flagged NEW.
 """
 
+import argparse
 import sys
 import traceback
 from datetime import datetime
 
-import build_excel
-import daily_excel
-import digest
-import healthcheck
-import housekeeping
-import scrape_jobs as scraper
-from settings import P
-import runlock
-import store
-import telegram_send
-import window
+from job_tracker import build_excel
+from job_tracker import daily_excel
+from job_tracker import digest
+from job_tracker import healthcheck
+from job_tracker import housekeeping
+from job_tracker import scrape_jobs as scraper
+from job_tracker.settings import P
+from job_tracker import runlock
+from job_tracker import store
+from job_tracker import telegram_send
+from job_tracker import window
 
 
 def main(force=False):
@@ -111,5 +112,12 @@ def _run():
 
 
 if __name__ == "__main__":
-    # --force ignores the once-per-window guard
-    sys.exit(main(force="--force" in sys.argv))
+    parser = argparse.ArgumentParser(description="Update the local job tracker.")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--force", action="store_true", help="Repeat the current run window")
+    mode.add_argument("--profile-info", action="store_true", help="Show search settings and exit without searching")
+    args = parser.parse_args()
+    if args.profile_info:
+        print(P.path, P, P.data_dir, sep="\n")
+    else:
+        sys.exit(main(force=args.force))

@@ -10,7 +10,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-from settings import P
+from .settings import P
 
 HERE = P.data_dir
 RAW_CACHE = os.path.join(HERE, "raw_jobs.json")
@@ -236,8 +236,8 @@ def scrape_all(verbose=True, workers=WORKERS):
     """
     import concurrent.futures as cf
 
-    import contacts
-    import store
+    from . import contacts
+    from . import store
 
     if verbose:
         print("Step 1  Collecting job listings (public guest endpoints, no login)...")
@@ -297,7 +297,7 @@ def scrape_all(verbose=True, workers=WORKERS):
 def main():
     jobs = scrape_all()
     print(f"  -> cached {len(jobs)} jobs to {RAW_CACHE}")
-    print("Run build_excel.py, or use run_update.py to do everything at once.")
+    print("Use python run_update.py for a full search and workbook update.")
 
 
 if __name__ == "__main__":

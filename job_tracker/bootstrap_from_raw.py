@@ -7,11 +7,11 @@ import json
 import os
 from datetime import datetime
 
-import build_excel
-import contacts
-import store
+from . import build_excel
+from . import contacts
+from . import store
 
-from settings import P
+from .settings import P
 
 HERE = P.data_dir
 RAW = os.path.join(HERE, "raw_jobs.json")

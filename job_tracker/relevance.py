@@ -1,6 +1,6 @@
 """Score listings against the active profile."""
 
-from settings import P
+from .settings import P
 
 CORE = P.core_re            # the product itself, however it gets written
 ECOSYSTEM = P.ecosystem_re  # tools only seen alongside it

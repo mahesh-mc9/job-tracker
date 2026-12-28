@@ -13,14 +13,14 @@ from datetime import datetime
 
 from openpyxl import Workbook
 
-import build_excel
-import experience
-import geo
-import relevance
-import roles
-import store
+from . import build_excel
+from . import experience
+from . import geo
+from . import relevance
+from . import roles
+from . import store
 
-from settings import P
+from .settings import P
 
 HERE = P.data_dir
 

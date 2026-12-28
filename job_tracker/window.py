@@ -17,7 +17,7 @@ skipped if that window has already produced one.
 
 from datetime import datetime
 
-import store
+from . import store
 
 # a run at or after this hour counts as the evening slot
 EVENING_FROM = 13

@@ -2,7 +2,7 @@
 
 import re
 
-from settings import P
+from .settings import P
 
 # (label, title patterns, description fallback patterns) - from profile.json
 RULES = P.role_rules

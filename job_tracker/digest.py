@@ -8,7 +8,7 @@ today's new leads without opening the workbook.
 import os
 from datetime import datetime
 
-from settings import P
+from .settings import P
 
 HERE = P.data_dir
 LATEST = os.path.join(HERE, "latest_digest.txt")
@@ -16,7 +16,7 @@ ARCHIVE = os.path.join(HERE, "digest_history.txt")
 
 
 def build(master, stats):
-    import relevance
+    from . import relevance
     jobs = [j for j in master.values() if relevance.is_relevant(relevance.enrich(j))]
     new = [j for j in jobs if j.get("is_new")]
     new_direct = sorted(

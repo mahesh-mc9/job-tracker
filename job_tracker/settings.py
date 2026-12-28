@@ -5,7 +5,7 @@ The Python modules contain no product names, no keyword lists and no role
 rules. They read everything from here, so tracking a different skill means
 editing one JSON file, never the code.
 
-    from settings import P
+    from .settings import P
     P.keywords            -> list[str]
     P.core_re             -> compiled regex
     P.role_rules          -> [(label, [title patterns], [desc patterns]), ...]
@@ -19,7 +19,7 @@ import json
 import os
 import re
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_FILE = os.path.join(HERE, "profile.json")
 
 

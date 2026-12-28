@@ -4,7 +4,7 @@ Telegram delivery for the daily workbook.
 Credentials live in telegram_config.json (never inline, never committed).
 Run directly to check the bot and chat are reachable:
 
-    python telegram_send.py --check
+    python -m job_tracker.telegram_send --check
 """
 
 import json
@@ -16,7 +16,7 @@ import urllib.parse
 import urllib.request
 import uuid
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONFIG = os.path.join(HERE, "telegram_config.json")
 DISABLED = "Telegram disabled or not configured"
 API = "https://api.telegram.org/bot{token}/{method}"

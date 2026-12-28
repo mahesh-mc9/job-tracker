@@ -2,9 +2,9 @@
     Creates (or updates) the twice-daily scheduled tasks on this machine.
 
     Usage:
-        powershell -ExecutionPolicy Bypass -File setup_schedule.ps1
-        powershell -ExecutionPolicy Bypass -File setup_schedule.ps1 -Morning 07:30 -Evening 19:00
-        powershell -ExecutionPolicy Bypass -File setup_schedule.ps1 -Remove
+        powershell -ExecutionPolicy Bypass -File scripts\setup_schedule.ps1
+        powershell -ExecutionPolicy Bypass -File scripts\setup_schedule.ps1 -Morning 07:30 -Evening 19:00
+        powershell -ExecutionPolicy Bypass -File scripts\setup_schedule.ps1 -Remove
 #>
 param(
     [string]$Morning = "09:00",
@@ -14,7 +14,7 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
-$here = Split-Path -Parent $MyInvocation.MyCommand.Path
+$here = Split-Path -Parent $PSScriptRoot
 $bat  = Join-Path $here "run_update.bat"
 
 $names = @("${Prefix}_AM", "${Prefix}_PM")
@@ -30,7 +30,7 @@ if ($Remove) {
     return
 }
 
-if (-not (Test-Path $bat)) { throw "run_update.bat not found next to this script" }
+if (-not (Test-Path $bat)) { throw "run_update.bat not found in the project root" }
 
 # Laptop-safe settings. Without these the task will not run on battery, is
 # killed if you unplug mid-run, and a run missed while asleep is lost forever.
@@ -70,4 +70,4 @@ Register-ScheduledTask -TaskName $logonName -Action $action -Trigger $logonTrigg
 Write-Host ("{0,-24} {1}" -f $logonName, "at logon +3 min (catch-up)")
 
 Write-Host ""
-Write-Host "Done. Check the Telegram connection with:  python telegram_send.py"
+Write-Host "Done. Check the Telegram connection with:  python -m job_tracker.telegram_send --check"

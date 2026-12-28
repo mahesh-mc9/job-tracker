@@ -11,7 +11,7 @@ Every check that fails is reported to Telegram, so a break is loud.
 
 from datetime import datetime
 from html import escape
-from settings import P
+from .settings import P
 
 # a run returning less than this share of the recent norm is suspicious
 LOW_YIELD_RATIO = 0.4

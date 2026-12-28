@@ -5,11 +5,11 @@ date+time it was first and last seen.
 """
 
 import json
-from user_columns import USER_FIELDS
+from .user_columns import USER_FIELDS
 import os
 from datetime import datetime
 
-from settings import P
+from .settings import P
 
 HERE = P.data_dir
 MASTER = os.path.join(HERE, "master_jobs.json")

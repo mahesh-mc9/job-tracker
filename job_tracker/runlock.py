@@ -14,7 +14,7 @@ import os
 import time
 from datetime import datetime
 
-from settings import P
+from .settings import P
 
 HERE = P.data_dir
 LOCK = os.path.join(HERE, ".run.lock")

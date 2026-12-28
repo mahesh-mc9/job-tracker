@@ -15,14 +15,14 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.table import Table, TableStyleInfo
 
-import experience
-import geo
-import relevance
-import roles
-import store
-import user_columns
+from . import experience
+from . import geo
+from . import relevance
+from . import roles
+from . import store
+from . import user_columns
 
-from settings import P
+from .settings import P
 
 HERE = P.data_dir
 OUT = os.path.join(HERE, P.master_workbook)
