@@ -4,6 +4,10 @@
 
 ![Choose roles, run a search and review your results](assets/steps.png)
 
+**Free to use, modify and share** under the [MIT license](../LICENSE). No MC Scout account or subscription is required. The Windows installer includes Python. You can use the dashboard without Excel or Telegram. Live job searches need internet access.
+
+[Install](#install-on-windows) · [First search](#your-first-search) · [Import a profile](#import-a-classic-search) · [Track applications](#track-an-application)
+
 ## Install on Windows
 
 1. [Download MC Scout for 64-bit Windows](https://github.com/mahesh-mc9/job-tracker/releases/latest/download/MC_Scout_Setup.exe). The executable is unsigned. Use the official release and follow your computer’s security policy.
@@ -38,6 +42,31 @@ Select **New search**. Enter one or more keywords separated by commas. Try **Eng
 The first two feeds are filtered on your computer and cached for up to 15 minutes. LinkedIn receives your query and may return only titles and locations. **No results?** Try a shorter phrase, remove location filters or save a posting with **Add job**.
 
 Each search keeps previous jobs. Repeated source IDs refresh links and descriptions while keeping your notes and corrections. Listings from different sources can overlap. A job missing from a later search remains in your library until you remove it.
+
+## Import a Classic search
+
+**Starting from scratch?** Use **New search**. You do not need to create a profile file. The five-item limit has been removed for typed searches too.
+
+1. In the installed dashboard, choose **Import profile** near the workspace selector. Exit the demo first.
+2. Pick **profile.local.json** from your existing tracker folder. You can also use [a shared example](../profiles/). You do not need to edit the file.
+3. Check the preview. Expand **Main** and **Wide** to see the terms. Choose a unique workspace name.
+4. Select **Create workspace**. Nothing runs yet. Choose **Run profile**, review the sources, then choose **Search now**.
+5. Use the **Workspace** menu to return to **Main workspace** or open a saved profile. Each has its own jobs, notes, exports, schedule and optional Telegram connection.
+
+### Teamcenter example
+
+| Group | Keywords | Locations | Combinations |
+| --- | ---: | ---: | ---: |
+| Main | 8 | 8 | 64 |
+| Wide | 3 | 43 | 129 |
+| **Total** | **8 unique** | **51** | **193** |
+
+Jobicy and Arbeitnow apply both groups to recent feeds locally. To include LinkedIn, select it explicitly where permitted. Scout checks one public results page per combination, so this example can take several minutes. Avoid running a large search at the same time as Classic. **Stop search** keeps collected results and skips alerts for the stopped run.
+
+> [!IMPORTANT]
+> Import copies the search name, keywords and locations only. It leaves the original file, spreadsheets, history, alerts and scheduled tasks alone. Classic page depth, experience and relevance rules, skill extraction and contact scoring stay in Classic. Results can differ. New workspaces start with manual refresh and no Telegram connection.
+
+To use a revised profile, import it under another name. To back up imported jobs, quit Scout and keep the **imports** subfolder private. Each imported workspace has its own **workspace.json**. Protect any **telegram.local.json** credentials separately.
 
 ## Track an application
 

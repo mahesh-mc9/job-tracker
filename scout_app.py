@@ -12,6 +12,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from scout import VERSION
+from scout.profiles import Library
 from scout.workspace import Workspace, export
 
 WEB = Path(__file__).resolve().parent / "scout" / "web"
@@ -46,14 +47,23 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not secrets.compare_digest(self.headers.get("X-Scout", "").encode(), self.server.key.encode()):
             return self.reply({"error": "Reopen MC Scout from its launcher."}, status=403)
-        space = self.server.space
+        library = self.server.library
         try:
             size = int(self.headers.get("Content-Length", "0"))
-            if not 0 < size <= 65536:
+            if not 0 < size <= 1048576:
                 raise ValueError("Request too large.")
             args = json.loads(self.rfile.read(size))
+            key = self.headers.get("X-Scout-Profile", "")
+            if self.path == "/import":
+                key = library.add(args)
+            spaces = library.all()
+            if key not in spaces:
+                return self.reply({"error": "Profile not found."}, status=404)
+            space = spaces[key]
             if self.path == "/search":
                 space.start(args)
+            elif self.path == "/stop":
+                space.stop.set()
             elif self.path == "/edit":
                 space.edit(args)
             elif self.path == "/telegram":
@@ -71,13 +81,15 @@ class Handler(BaseHTTPRequestHandler):
                         space.data["jobs"].pop(args["id"])
                     space.save()
             elif self.path == "/quit" and not self.server.container:
-                if space.busy:
-                    raise ValueError("Wait for the search to finish before quitting.")
+                if any(item.busy for item in spaces.values()):
+                    raise ValueError("Stop active searches in all profiles before quitting.")
                 threading.Thread(target=self.server.shutdown, daemon=True).start()
                 return self.reply({"quit": True})
-            elif self.path != "/state":
+            elif self.path not in ("/state", "/import"):
                 return self.reply({}, status=404)
-            self.reply(dict(space.public(), version=VERSION, container=self.server.container))
+            names = {k: v.data["plan"]["name"] if k else "Main workspace" for k, v in spaces.items()}
+            self.reply(dict(space.public(), version=VERSION, container=self.server.container,
+                            profiles=names, profile_id=key))
         except ValueError as error:
             self.reply({"error": str(error)[:150]}, status=400)
         except (KeyError, TypeError, AttributeError):
@@ -91,6 +103,7 @@ def server(home, port, container=False):
     http.container = container
     http.key = secrets.token_urlsafe(32)
     http.space = Workspace(home)
+    http.library = Library(http.space)
     return http
 
 
@@ -154,7 +167,8 @@ def main():
 
     def timer():
         while not stop.wait(60):
-            http.space.schedule()
+            for space in http.library.all().values():
+                space.schedule()
 
     threading.Thread(target=timer, daemon=True).start()
     try:

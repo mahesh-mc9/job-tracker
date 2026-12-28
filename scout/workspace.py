@@ -63,6 +63,8 @@ class Workspace:
         self.path = self.home / "workspace.json"
         self.lock = threading.RLock()
         self.busy = False
+        self.stop = threading.Event()
+        self.progress = ""
         self.data = dict(jobs={}, roles="", places="", sources=["Jobicy", "Arbeitnow"],
                          hours=0, last="", report="")
         if self.path.exists():
@@ -101,14 +103,18 @@ class Workspace:
     def public(self):
         with self.lock:
             out = {k: v for k, v in self.data.items() if k not in ("jobs", "telegram")}
-            return dict(out, busy=self.busy, jobs=list(self.data["jobs"].values()),
+            return dict(out, progress=self.progress, busy=self.busy, jobs=list(self.data["jobs"].values()),
                         alerts=bool(self.telegram_config))
 
     def start(self, args):
-        roles, places = terms(args["roles"]), terms(args["places"])
+        plan = self.data.get("plan")
+        if plan:
+            roles, places = plan["keywords"], plan["deep_locations"] + plan["wide_locations"]
+        else:
+            roles, places = terms(args["roles"]), terms(args["places"])
         sources = list(dict.fromkeys(args["sources"]))
-        if not 1 <= len(roles) <= 5 or len(places) > 5 or any(len(t)>100 for t in roles+places):
-            raise ValueError("Enter one to five roles and up to five locations.")
+        if not roles:
+            raise ValueError("Enter at least one role or keyword.")
         if not sources or not set(sources).issubset(feeds.SOURCES):
             raise ValueError("Choose at least one job source.")
         if args["hours"] not in (0, 6, 12, 24):
@@ -119,20 +125,48 @@ class Workspace:
             self.data.update(roles=", ".join(roles), places=", ".join(places), sources=sources,
                              hours=args["hours"], last=stamp(), report="Searching…")
             self.save()
+            self.stop.clear()
             self.busy = True
             threading.Thread(target=self.collect, args=(sources, roles, places), daemon=True).start()
 
     def collect(self, sources, roles, places):
         result, messages = {}, []
         try:
+            from .profiles import groups
+            plan = self.data.get("plan")
+            tiers = groups(plan) if plan else [(roles, places)]
+            total = sum(len(keys) * max(1, len(locations)) for keys, locations in tiers)
+            done = 0
+
+            def step():
+                nonlocal done
+                if self.stop.is_set():
+                    return False
+                done += 1
+                self.progress = f"LinkedIn · search {done} of {total}"
+                return True
+
             for source in sources:
+                if self.stop.is_set():
+                    break
+                before = len(result)
                 try:
-                    jobs = feeds.search(source, roles, places)
-                    result.update((j["id"], j) for j in jobs)
-                    messages.append(f"{source} · {len(jobs)}")
+                    for keys, locations in tiers:
+                        if self.stop.is_set():
+                            break
+                        if source == "LinkedIn":
+                            jobs = feeds.linkedin(keys, locations, step)
+                        else:
+                            self.progress = source
+                            jobs = feeds.search(source, keys, locations)
+                        for job in jobs:
+                            result[job["id"]] = job
+                    messages.append(f"{source} · {len(result)-before}")
                 except Exception as err:
                     reason = getattr(err, "reason", err)
-                    messages.append(f"{source} unavailable ({type(reason).__name__})")
+                    messages.append(f"{source} incomplete ({type(reason).__name__})")
+            if self.stop.is_set():
+                messages.append("Stopped. Partial results saved, alerts skipped.")
             with self.lock:
                 existing = self.data["jobs"]
                 new = []
@@ -149,7 +183,7 @@ class Workspace:
                 messages.insert(0, f"{len(new)} new")
                 cfg = self.telegram_config
                 self.save()
-            if new and cfg and cfg is self.telegram_config:
+            if new and cfg and cfg is self.telegram_config and not self.stop.is_set():
                 with tempfile.TemporaryDirectory() as tmp:
                     path = Path(tmp) / "MC_Scout_New.xlsx"
                     path.write_bytes(export(new))
@@ -159,9 +193,14 @@ class Workspace:
             messages.append("Update incomplete. Check storage and connection.")
         finally:
             with self.lock:
-                self.busy = False
+                self.progress = ""
                 self.data["report"] = "   /   ".join(messages)
-                self.save()
+                try:
+                    self.save()
+                except OSError:
+                    self.data["report"] = "Storage error. Check disk space and permissions before restarting."
+                finally:
+                    self.busy = False
 
     def schedule(self):
         with self.lock:

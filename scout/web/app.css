@@ -643,3 +643,47 @@ input[type="checkbox"] {
     padding: 8px 5px;
   }
 }
+
+#workspaces {
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+#workspaces label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  max-width: 100%;
+}
+#workspaces select {
+  width: auto;
+  max-width: min(46vw, 360px);
+  margin: 0;
+}
+.banner details {
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+summary {
+  cursor: pointer;
+}
+#preview {
+  margin-top: 16px;
+}
+@media (max-width: 540px) {
+  #workspaces button {
+    font-size: 13px;
+    padding: 8px;
+  }
+  #workspaces {
+    gap: 8px;
+  }
+  #workspaces label {
+    font-size: 0;
+    gap: 0;
+  }
+  #workspaces select {
+    font-size: 14px;
+  }
+}

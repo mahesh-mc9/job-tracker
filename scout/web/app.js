@@ -5,6 +5,7 @@ const $ = (s) => document.querySelector(s),
       /[&<>"']/g,
       (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
     );
+let active = sessionStorage.scoutProfile || "";
 const key = location.hash.slice(1) || sessionStorage.scout;
 if (key) sessionStorage.scout = key;
 history.replaceState(null, "", "/");
@@ -64,7 +65,7 @@ function notify(msg) {
 async function api(route, body = {}) {
   const res = await fetch("/" + route, {
     method: "POST",
-    headers: { "X-Scout": key || "", "Content-Type": "application/json" },
+    headers: { "X-Scout": key || "", "X-Scout-Profile": active, "Content-Type": "application/json" },
     body: JSON.stringify(body),
   });
   if (route === "export" && res.ok) return res.blob();
@@ -160,6 +161,17 @@ function render() {
   $("#nav").innerHTML = pages
     .map((v, i) => `<button data-page="${i}" class="${i === page ? "on" : ""}">${icon(i)}${v}</button>`)
     .join("");
+  $("#workspaces").hidden = demo || !state.profiles;
+  if (!demo && state.profiles) {
+    $("#spaces").innerHTML = Object.entries(state.profiles)
+      .map(
+        ([id, name]) =>
+          `<option value="${esc(id)}" ${id === state.profile_id ? "selected" : ""}>${esc(name)}</option>`,
+      )
+      .join("");
+    $("#spaces").disabled = state.busy;
+    $("#importProfile").disabled = state.busy;
+  }
   $("#demo").textContent = demo ? "Exit demo" : "Try demo";
   $("#version").textContent = "MC Scout  /  v" + state.version;
   $("#quit").hidden = state.container;
@@ -168,11 +180,12 @@ function render() {
     : new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
   $("#title").textContent = ["Your overview", "Job library", "Application insights", "Settings"][page];
   $("#search").disabled = state.busy && !demo;
-  $("#search").textContent = state.busy && !demo ? "Searching…" : "New search";
+  $("#search").textContent =
+    state.busy && !demo ? "Searching…" : state.plan && !demo ? "Run profile" : "New search";
   $("#notice").innerHTML = demo
     ? '<div class="banner row">Sample data · edits disappear when you leave.<button data-exit>Exit demo</button></div>'
     : state.last
-      ? `<div class="banner info row"><span>${esc(state.report)} · ${esc(state.last.replace("T", " ").slice(0, 16))}</span><button data-settings>Search settings</button></div>`
+      ? `<div class="banner info row"><span>${esc(state.progress || state.report)} · ${esc(state.last.replace("T", " ").slice(0, 16))}</span>${state.busy ? "<button data-stop>Stop search</button>" : "<button data-settings>Search settings</button>"}</div>`
       : "";
   const stats = `<div class="cards">${[
     ["All jobs", "", 1],
@@ -192,7 +205,7 @@ function render() {
     content =
       `<div class="hero">${scene}<h2>${first ? "Find your <i>next role.</i>" : "Your <i>shortlist.</i>"}</h2>
  <p>${first ? "Choose a role and a location. Track applications and keep notes in one private workspace." : count("New") + " new jobs to review. " + count("Interview") + " at the interview stage."}</p>
- <button data-hero>${first ? "Set up a search" : "Review new jobs"} &nbsp; →</button></div>` +
+ <button data-hero>${first ? (state.plan ? "Run profile" : "Set up a search") : "Review new jobs"} &nbsp; →</button></div>` +
       stats +
       `<div class="panel"><div class="row"><h2>Recently added</h2><button class="link" data-page="1">All jobs →</button></div>
  ${first ? '<div class="empty"><h3>Want to look around first?</h3><p>Explore a fictional job search before creating your own.</p><button data-exit>Open sample workspace</button></div>' : '<div class="jobs">' + jobList([...jobs].sort((a, b) => b.seen.localeCompare(a.seen)).slice(0, 6)) + "</div>"}</div>`;
@@ -223,6 +236,7 @@ function render() {
  <button data-alert>${state.alerts ? "Disconnect" : "Connect Telegram"}</button></div>
  <div class="panel"><h2>Local workspace</h2><p>Saved on this computer, separate from legacy Excel files. Closing the tab keeps Scout running. Use Quit Scout to stop refreshes on desktop.</p>${actions}</div>`;
   }
+  if (!demo && state.plan && (page === 0 || page === 3)) content = previewPlan(state.plan) + content;
   $("#content").innerHTML = content;
   if (page === 1) list();
 }
@@ -247,19 +261,113 @@ function leave() {
   skills = [];
   render();
 }
+function previewPlan(plan) {
+  const n = plan.deep_locations.length,
+    m = plan.wide_locations.length;
+  const count = n * plan.keywords.length + m * plan.keywords_lite.length;
+  const unique = new Set([...plan.deep_locations, ...plan.wide_locations]).size;
+  return `<div class="banner info"><h3>${esc(plan.name)}</h3>
+  <strong>${plan.keywords.length} keywords · ${unique} locations · ${count} searches</strong>
+  ${[
+    [n, plan.keywords, plan.deep_locations, "Main"],
+    [m, plan.keywords_lite, plan.wide_locations, "Wide"],
+  ]
+    .map(([size, keys, places, label]) =>
+      size
+        ? `<details><summary>${label} · ${keys.length} keywords × ${size} locations</summary><p>${esc(keys.join(" · "))}</p><p>${esc(places.join(" · "))}</p></details>`
+        : "",
+    )
+    .join("")}</div>`;
+}
+
+function showSpace(data) {
+  state = data;
+  active = data.profile_id;
+  sessionStorage.scoutProfile = active;
+  page = 0;
+  filter = fresh();
+  skills = [];
+  render();
+}
+
+function importProfile() {
+  let draft;
+  modal(
+    "Import a search",
+    `<p>Choose a Classic <b>profile.local.json</b> or <b>profile.json</b>. Scout copies only keywords and locations. The original file stays unchanged.</p>
+  <label>Search profile<input type="file" accept=".json,application/json" id="profileFile" required></label>
+  <label>Workspace name<input name="name" required placeholder="Choose a file first"></label>
+  <div id="preview" aria-live="polite"></div>
+  <p class="muted">Your new workspace starts empty. No history, alerts, schedules, paths, advanced matching rules or page settings are imported. You choose the sources before the first search.</p>`,
+    async (d) => {
+      if (!draft) throw Error("Choose a valid Classic profile.");
+      const data = await api("import", { name: d.name, search: draft });
+      showSpace(data);
+      notify("Profile ready. Select Run profile to choose sources.");
+    },
+    "Create workspace",
+  );
+  const name = $("#form").elements.name;
+  const file = $("#profileFile");
+  file.onchange = async () => {
+    draft = null;
+    name.value = "";
+    $("#preview").textContent = "";
+    $("#error").textContent = "";
+    const selected = file.files[0];
+    if (!selected) return;
+    try {
+      if (selected.size > 1048576) throw Error("Choose a search profile under 1 MB.");
+      const raw = JSON.parse(await selected.text());
+      if (file.files[0] !== selected) return;
+      const s = raw?.search;
+      if (!s || !Array.isArray(s.keywords))
+        throw Error("Choose a Classic search profile with keywords.");
+      const clean = (list) => {
+        if (!Array.isArray(list) || list.some((v) => typeof v !== "string" || !v.trim()))
+          throw Error("Each search list must contain text.");
+        return [...new Set(list.map((v) => v.trim()))];
+      };
+      const candidate = {
+        keywords: clean(s.keywords),
+        keywords_lite: clean(s.keywords_lite ?? s.keywords.slice(0, 3)),
+        deep_locations: clean(s.deep_locations ?? []),
+        wide_locations: clean(s.wide_locations ?? []),
+      };
+      if (
+        !candidate.keywords.length ||
+        !(candidate.deep_locations.length + candidate.wide_locations.length) ||
+        (candidate.wide_locations.length && !candidate.keywords_lite.length)
+      )
+        throw Error("Check the profile’s keywords and locations.");
+      name.value = typeof raw.name === "string" ? raw.name : selected.name.replace(/\.json$/i, "");
+      $("#preview").innerHTML = previewPlan({ ...candidate, name: "Search preview" });
+      draft = candidate;
+    } catch (error) {
+      $("#error").textContent =
+        error instanceof SyntaxError
+          ? "This file is not valid JSON. Choose a Classic profile."
+          : error.message;
+    }
+  };
+}
 function search() {
   if (demo) {
     if (!confirm("Leave the demo and start a real search?")) return;
     leave();
   }
   modal(
-    "New search",
-    `<p>Separate alternatives with commas. Leave locations blank to search broadly.</p>
+    state.plan ? "Run profile" : "New search",
+    `${
+      state.plan
+        ? previewPlan(state.plan)
+        : `<p>Separate alternatives with commas. Leave locations blank to search broadly.</p>
  ${field("roles", "Job titles or keywords", state.roles, 'required placeholder="Data analyst, SQL"')}
- ${field("places", "Locations", state.places, 'placeholder="Toronto, Remote"')}
+ ${field("places", "Locations", state.places, 'placeholder="Toronto, Remote"')}`
+    }
  <h3 style="margin-top:18px">Job sources</h3>
  ${["Jobicy", "Arbeitnow", "LinkedIn"].map((s) => check(s, s, state.sources.includes(s))).join("")}
- <p class="muted">Jobicy and Arbeitnow filter recent public listings locally. Try one keyword first. LinkedIn sends your search terms to its public listing page and may limit access. Select it only where permitted.</p>
+ <p class="muted">Jobicy and Arbeitnow filter recent public listings locally. Try one keyword first. LinkedIn sends your search terms to its public listing page and may limit access. Select it only where permitted. Each combination checks one page, about one second or more per search. You can stop a running search.</p>
  <label>Refresh while Scout is running<select name="hours">${[0, 6, 12, 24].map((h) => `<option value="${h}" ${state.hours === h ? "selected" : ""}>${h ? "Every " + h + " hours" : "Manual only"}</option>`).join("")}</select></label>
  <p class="muted">Previous jobs stay in your library. ${state.alerts ? "New listings will also go to Telegram." : ""}</p>`,
     async (d) => {
@@ -424,12 +532,29 @@ $("#content").oninput = (e) => {
     list();
   }
 };
+$("#spaces").onchange = async (e) => {
+  const old = active;
+  active = e.target.value;
+  try {
+    showSpace(await api("state"));
+  } catch (err) {
+    active = old;
+    render();
+    notify(err.message);
+  }
+};
 document.onclick = async (e) => {
   const b = e.target.closest("button");
   if (!b || b.closest("dialog") || !state) return;
   const d = b.dataset;
   try {
     if (b.id === "demo" || "exit" in d) return leave();
+    if (b.id === "importProfile") return importProfile();
+    if ("stop" in d) {
+      await api("stop");
+      notify("Stopping after the current request…");
+      return;
+    }
     if (b.id === "add") return edit();
     if (b.id === "search" || "search" in d || ("hero" in d && !rows().length)) return search();
     if ("page" in d || "settings" in d) {
@@ -475,13 +600,27 @@ document.onclick = async (e) => {
 };
 async function refresh() {
   try {
+    const requestSpace = active;
     const data = await api("state");
-    if (!state || data.busy !== state.busy || data.report !== state.report || data.last !== state.last) {
+    if (requestSpace !== active) return;
+    if (
+      !state ||
+      data.progress !== state.progress ||
+      data.busy !== state.busy ||
+      data.report !== state.report ||
+      data.last !== state.last
+    ) {
       state = data;
       if (!demo) render();
     }
   } catch (e) {
+    if (!state && active && e.message === "Profile not found.") {
+      active = "";
+      sessionStorage.removeItem("scoutProfile");
+      return refresh();
+    }
     if (!state) {
+      $("#workspaces").hidden = true;
       $("header").hidden = true;
       $("aside").hidden = true;
       $("#content").innerHTML =

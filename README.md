@@ -8,6 +8,8 @@
 
 Search public job listings, compare them with your résumé and track applications on your computer.
 
+**Free and open source** · [MIT license](LICENSE) · No MC Scout account or subscription
+
 **[Download for Windows ↓](https://github.com/mahesh-mc9/job-tracker/releases/latest/download/MC_Scout_Setup.exe)** &nbsp; · &nbsp; **[Try the offline demo ↓](https://github.com/mahesh-mc9/job-tracker/releases/latest/download/MC_Scout_Demo.html)**
 
 [First steps](docs/SCOUT.md) &nbsp; · &nbsp; [Classic edition](docs/CLASSIC.md) &nbsp; · &nbsp; [Release notes](CHANGELOG.md) &nbsp; · &nbsp; [Checksums](https://github.com/mahesh-mc9/job-tracker/releases/latest/download/SHA256SUMS)
@@ -23,9 +25,11 @@ Search public job listings, compare them with your résumé and track applicatio
 
 **Windows x64** · Download **MC_Scout_Setup.exe** and open it. It installs for your Windows account and opens your default browser. No Python installation, account or settings file is needed. The download is unsigned, so Windows may show a publisher warning. [Check the release](https://github.com/mahesh-mc9/job-tracker/releases/latest) before running it.
 
-1. **Choose New search.** Try a keyword like `Engineer`. Leave the location blank for your first search.
+1. **Choose New search.** Enter `Engineer`, leave the location blank, keep the default sources and select **Search now**.
 2. **Open Jobs.** Select a listing, review the source and change the stage to **Saved**. Add a reminder in Notes.
 3. **Come back to Insights.** Compare your application stages and see which sources found the jobs.
+
+**Already using Classic?** Choose **Import profile**, select your existing `profile.local.json` and check the preview. Choose **Create workspace → Run profile**. [See exactly what transfers →](docs/SCOUT.md#import-a-classic-search)
 
 **Curious first?** Open the downloaded demo HTML in a browser. Explore twelve fictional jobs. Your edits disappear when you refresh. Live search, scheduled checks, Telegram and exports require the installed or self-hosted app.
 

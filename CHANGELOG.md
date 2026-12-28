@@ -1,5 +1,14 @@
 # MC Scout releases
 
+## v1.1.0 · Search profiles
+
+- Import a Classic search without editing JSON. Preview its main and wide keywords and locations before creating a separate workspace.
+- Remove the five-keyword and five-location caps from dashboard searches.
+- Keep jobs, notes, alerts and schedules separate. Imported workspaces start with automatic refresh and Telegram off.
+- Follow LinkedIn search progress and stop long searches while retaining partial results.
+
+[Profile import guide](docs/SCOUT.md#import-a-classic-search) · [Release downloads](https://github.com/mahesh-mc9/job-tracker/releases/tag/v1.1.0)
+
 ## v1.0.1 · Setup and delivery fixes
 
 - Confirm the Telegram destination before enabling alerts. Enter a numeric ID when no recent chat appears.

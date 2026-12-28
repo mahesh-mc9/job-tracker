@@ -55,20 +55,25 @@ def make(source, uid, title, company, location, url, description="", remote=Fals
                 pay=pay, currency=currency)
 
 
+def linkedin(roles, places, step):
+    """Stream results so cancellation or a rate limit preserves earlier matches."""
+    for role in roles:
+        for place in places or ["Worldwide"]:
+            if not step():
+                return
+            query = urlencode(dict(keywords=role, location=place, start=0))
+            page = fetch("https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?" + query)
+            for card in parse_cards(page):
+                job = make("LinkedIn", card["job_id"], card["title"], card["company"],
+                           card["location"], card["url"])
+                if job:
+                    yield job
+            time.sleep(1)
+
+
 def search(source, roles, places):
     if source == "LinkedIn":
-        found = {}
-        for role in roles:
-            for place in places or ["Worldwide"]:
-                query = urlencode(dict(keywords=role, location=place, start=0))
-                page = fetch("https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?" + query)
-                for card in parse_cards(page):
-                    job = make(source, card["job_id"], card["title"], card["company"],
-                               card["location"], card["url"])
-                    if job:
-                        found[job["id"]] = job
-                time.sleep(1)
-        return list(found.values())
+        return list({j["id"]: j for j in linkedin(roles, places, lambda: True)}.values())
 
     jobs = []
     for item in recent(source, int(time.time() // 900)):
