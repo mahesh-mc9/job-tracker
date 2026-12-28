@@ -2,7 +2,7 @@
 
 <div align="center">
 
-[Home](../README.md) &nbsp; · &nbsp; [Setup](SETUP.md) &nbsp; · &nbsp; [Search & Excel](MANUAL.md) &nbsp; · &nbsp; [Telegram](TELEGRAM.md) &nbsp; · &nbsp; **Contribute**
+[MC Scout](../README.md) &nbsp; · &nbsp; [Classic](CLASSIC.md) &nbsp; · &nbsp; [Setup](SETUP.md) &nbsp; · &nbsp; [Search & Excel](MANUAL.md) &nbsp; · &nbsp; [Telegram](TELEGRAM.md) &nbsp; · &nbsp; **Contribute**
 
 </div>
 
@@ -10,10 +10,15 @@
 
 A clearer example, a smaller bug report or a test for a missed job title can all help. Start with the [setup guide](SETUP.md) and keep personal settings in **profile.local.json**.
 
+## Dashboard development
+
+Run `python scout_app.py` with the [Python environment](SETUP.md#open-your-terminal) active. Use the [release checklist](RELEASE.md) before publishing. Keep actual jobs, chat information and tokens out of tests.
+
 ## Find your way around
 
 | Folder or file | What lives here |
 | --- | --- |
+| [scout/](../scout/) | MC Scout dashboard, feeds and workspace |
 | [run_update.py](../run_update.py) | Command-line launcher and update sequence |
 | [job_tracker/](../job_tracker/) | Search, matching, storage, workbook generation and Telegram delivery |
 | [profiles/](../profiles/) | Shareable examples with public search terms |
@@ -66,4 +71,4 @@ git diff --cached
 
 ---
 
-[← Project home](../README.md) &nbsp; · &nbsp; [Next · First search](../README.md#your-first-search)
+[← Project home](../README.md) &nbsp; · &nbsp; [Next · First search](CLASSIC.md#your-first-search)

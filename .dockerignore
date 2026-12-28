@@ -1,0 +1,12 @@
+*
+!scout/
+!scout/**
+!job_tracker/
+!job_tracker/**
+!requirements.txt
+!scout_app.py
+!LICENSE
+**/__pycache__/
+**/*.pyc
+**/*.local.json
+**/telegram_config.json

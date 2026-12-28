@@ -20,3 +20,10 @@ baseline.txt
 *.local.json
 data/
 *.pyc
+
+.build/
+dist/
+build/
+*.spec
+workspace.json
+session.txt

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MC Scout · Job search</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <aside>
+      <div class="brand"><img src="/mark.svg" width="46" alt="" />MC <i>Scout</i></div>
+      <small>Workspace</small>
+      <nav id="nav"></nav>
+      <div class="bottom">
+        <button id="demo"></button><button id="quit">Quit Scout</button>
+        <footer id="version"></footer>
+      </div>
+    </aside>
+    <main>
+      <header>
+        <div>
+          <small id="eyebrow"></small>
+          <h1 id="title"></h1>
+        </div>
+        <div class="actions">
+          <button id="add">+ Add job</button><button class="primary" id="search">New search</button>
+        </div>
+      </header>
+      <div id="notice" aria-live="polite"></div>
+      <section id="content"></section>
+    </main>
+    <dialog id="modal" aria-labelledby="dialogTitle">
+      <form id="form">
+        <div class="row">
+          <h2 id="dialogTitle"></h2>
+          <button type="button" id="close" aria-label="Close">×</button>
+        </div>
+        <div id="fields"></div>
+        <p role="alert" id="error"></p>
+        <div id="buttons" class="actions"></div>
+      </form>
+    </dialog>
+    <div id="toast" role="status"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>

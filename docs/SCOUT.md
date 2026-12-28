@@ -1,0 +1,104 @@
+[MC Scout](../README.md) &nbsp; / &nbsp; **Desktop guide** &nbsp; · &nbsp; [Latest release](https://github.com/mahesh-mc9/job-tracker/releases/latest) &nbsp; · &nbsp; [Classic edition](CLASSIC.md)
+
+# Welcome to MC Scout
+
+![Choose roles, run a search and review your results](assets/steps.png)
+
+## Install on Windows
+
+1. [Download MC Scout for 64-bit Windows](https://github.com/mahesh-mc9/job-tracker/releases/latest/download/MC_Scout_Setup.exe). The executable is unsigned. Use the official release and follow your computer’s security policy.
+2. Open **MC_Scout_Setup.exe**. Scout copies itself to your user account, creates a Start menu shortcut and opens the dashboard in a browser tab.
+3. Choose **Try demo** to practice with fictional jobs. Choose **Exit demo** to return to your own workspace.
+
+**Next time**, open **MC Scout** from Start. Closing the tab leaves the app running. Choose **Quit Scout** to stop the local server. To update, quit before opening a newer installer.
+
+<details>
+<summary><strong>Check a download or resolve a launch issue</strong></summary>
+
+Compare the result of the PowerShell command below in your Downloads folder with [SHA256SUMS](https://github.com/mahesh-mc9/job-tracker/releases/latest/download/SHA256SUMS).
+
+```powershell
+Get-FileHash .\MC_Scout_Setup.exe -Algorithm SHA256
+```
+
+Scout uses local port **8765**. If a different application occupies that port, close it if appropriate or use the source launcher with another port. If a work computer blocks unsigned software, consult your administrator. The offline demo can run in a browser without installation.
+
+</details>
+
+## Your first search
+
+Select **New search**. Enter one or more keywords separated by commas. Try **Engineer** first. Leave the location empty to see a wider range of results. Choose **Search now**.
+
+| Source | What to expect |
+| --- | --- |
+| [Jobicy](https://jobicy.com/jobs-rss-feed) | Recent remote listings. Locations describe eligibility. |
+| [Arbeitnow](https://www.arbeitnow.com/) | A recent page of jobs with location and remote details. |
+| LinkedIn | Optional first page of public results per role and location. Access may be limited. Only use it where permitted. |
+
+The first two feeds are filtered on your computer and cached for up to 15 minutes. LinkedIn receives your query and may return only titles and locations. **No results?** Try a shorter phrase, remove location filters or save a posting with **Add job**.
+
+Each search keeps previous jobs. Repeated source IDs refresh links and descriptions while keeping your notes and corrections. Listings from different sources can overlap. A job missing from a later search remains in your library until you remove it.
+
+## Track an application
+
+| Stage | Suggested action |
+| --- | --- |
+| **New → Saved** | Open the original listing and check requirements. |
+| **Applied** | Record the application and add a follow-up reminder in Notes. |
+| **Interview → Offer** | Save interview topics and next steps. |
+| **Closed** | Keep a past application in your history. |
+
+Select a job to edit it. **Applied**, **Interview** and **Offer** record the date of your first change into one of those stages. The date remains when you close the job. **Remove** permanently deletes a row and its notes. A subsequent search can collect that listing again.
+
+In **Jobs**, select **Match résumé**. Paste a skills list or résumé text. Scout counts matching distinct terms in the available titles and descriptions. The count helps you sort results. It cannot assess qualifications. Text stays in this browser tab. Clear the input and apply again to reset it.
+
+Salary estimates can be wrong. Bare dollar signs are treated as USD. Choose the currency before filtering by annual pay. Jobs with unknown salaries are omitted when you set a minimum. Edit a job to correct the value or remote status. **Export all to Excel** includes your entire library and notes, regardless of filters. Edit jobs inside Scout because exported changes do not sync back.
+
+## Schedule refreshes and Telegram
+
+Choose **New search → Refresh** and pick 6, 12 or 24 hours. The most recent search replaces the previous schedule. Leave the app running and your computer awake. Use **Settings → Pause refresh** to stop it.
+
+1. In Telegram, open [@BotFather](https://t.me/BotFather), send `/newbot` and follow the prompts.
+2. Open the new bot in a private chat and send `/start`.
+3. In Scout, open **Settings → Connect Telegram**. Paste the token and select **Find chats**.
+4. Check the destination carefully, then choose **Verify & enable**. The check sends no message. A future search with new listings sends an Excel file of those new jobs.
+
+The search summary reports delivery problems. Check attachment permissions if verification succeeds but uploads fail. **Disconnect** removes the saved token. Revoke exposed tokens in BotFather.
+
+## Privacy and backups
+
+- On Windows, your dashboard lives in **%LOCALAPPDATA%\MC Scout**. Paste that path in File Explorer. Other source installations use **~/MC Scout** when LOCALAPPDATA is unset.
+- Quit Scout and copy **workspace.json** to a private backup location. It contains your jobs, notes, search settings and any enabled Telegram bot token in plain text. Never publish it. Restoring this file replaces the whole workspace.
+- Keep the launcher URL and session file private. Dashboard access uses a temporary key. Sharing the URL from startup can give another local user access.
+- To uninstall, quit Scout, back up your workspace, then remove its Start menu shortcut and installed application folder. Deleting the folder also deletes local history.
+
+## Other platforms
+
+<details>
+<summary><strong>Run from source on macOS, Linux or Windows</strong></summary>
+
+[Set up Python](SETUP.md#open-your-terminal) and run the command below from the project root in the activated environment.
+
+```sh
+python scout_app.py
+```
+
+The dashboard uses the same forms as the Windows build. Add `--port 8766` to select a different port. Use a separate `--home` for another workspace. Avoid multiple servers writing to one folder.
+
+</details>
+
+<details>
+<summary><strong>Docker Compose · local access only</strong></summary>
+
+With Docker Compose installed, use these commands from the project root.
+
+```sh
+docker compose up -d --build
+docker compose logs scout
+```
+
+Open the local URL printed in the logs. Its session key changes after a restart. Keep logs private. The Compose file publishes only to 127.0.0.1. Keep the container off public networks. The named volume stores jobs and credentials. Stop with `docker compose down`. Removing the volume erases the workspace.
+
+</details>
+
+[Back to MC Scout](../README.md) · [Report an issue](https://github.com/mahesh-mc9/job-tracker/issues)

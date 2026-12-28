@@ -2,9 +2,11 @@
 
 <div align="center">
 
-[Home](../README.md) &nbsp; · &nbsp; [Setup](SETUP.md) &nbsp; · &nbsp; **Search & Excel** &nbsp; · &nbsp; [Telegram](TELEGRAM.md) &nbsp; · &nbsp; [Contribute](CONTRIBUTING.md)
+[MC Scout](../README.md) &nbsp; · &nbsp; [Classic](CLASSIC.md) &nbsp; · &nbsp; [Setup](SETUP.md) &nbsp; · &nbsp; **Search & Excel** &nbsp; · &nbsp; [Telegram](TELEGRAM.md) &nbsp; · &nbsp; [Contribute](CONTRIBUTING.md)
 
 </div>
+
+> **Classic edition** · These instructions use Python. For the Windows dashboard, follow the [MC Scout guide](SCOUT.md).
 
 # From search to shortlist
 

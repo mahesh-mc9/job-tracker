@@ -1,159 +1,64 @@
-![Local Job Tracker. Your search, saved in one workbook.](docs/assets/cover.png)
-
 <div align="center">
 
-**[Download ZIP ↓](https://github.com/mahesh-mc9/job-tracker/archive/refs/heads/main.zip)** &nbsp; · &nbsp; [Setup](docs/SETUP.md) &nbsp; · &nbsp; [Search & Excel](docs/MANUAL.md) &nbsp; · &nbsp; [Telegram](docs/TELEGRAM.md) &nbsp; · &nbsp; [Contribute](docs/CONTRIBUTING.md)
+<img src="scout/web/mark.svg" width="74" alt="MC Scout compass">
+
+# MC Scout
+
+### Find your next role. Remember every follow-up.
+
+Search public job listings, compare them with your résumé and track applications on your computer.
+
+**[Download for Windows ↓](https://github.com/mahesh-mc9/job-tracker/releases/latest/download/MC_Scout_Setup.exe)** &nbsp; · &nbsp; **[Try the offline demo ↓](https://github.com/mahesh-mc9/job-tracker/releases/latest/download/MC_Scout_Demo.html)**
+
+[First steps](docs/SCOUT.md) &nbsp; · &nbsp; [Classic edition](docs/CLASSIC.md) &nbsp; · &nbsp; [Release notes](CHANGELOG.md) &nbsp; · &nbsp; [Checksums](https://github.com/mahesh-mc9/job-tracker/releases/latest/download/SHA256SUMS)
 
 </div>
 
-# Local Job Tracker
-
-Ever opened a job listing and wondered, *“Did I already apply for this one?”*
-
-Choose the roles and places you care about. Local Job Tracker searches public LinkedIn listings, marks newly seen jobs and keeps your application notes in an Excel workbook on your computer.
-
-![Choose roles and places, run the search, then review the results and update your notes.](docs/assets/steps.png)
+<picture>
+  <source media="(max-width: 620px)" srcset="docs/assets/scout-phone.png">
+  <img src="docs/assets/scout-desktop.png" width="100%" alt="MC Scout dashboard with fictional jobs, application stages and a shortlist">
+</picture>
 
 ## Your first search
 
-**New to Python?** You can try the included search for data and reporting analysts in Toronto before changing a single setting. You’ll need a computer, an internet connection and [Python 3.10 or newer](https://www.python.org/downloads/). No Git, LinkedIn login or Telegram account is needed.
+**Windows x64** · Download **MC_Scout_Setup.exe** and open it. It installs for your Windows account and opens your default browser. No Python installation, account or settings file is needed. The download is unsigned, so Windows may show a publisher warning. [Check the release](https://github.com/mahesh-mc9/job-tracker/releases/latest) before running it.
 
-1. **Install Python.** On Windows, select **Add Python to PATH** if the installer offers it.
-2. **[Download the ZIP](https://github.com/mahesh-mc9/job-tracker/archive/refs/heads/main.zip)** and extract it. Open the folder containing `README.md`, `profile.json` and `run_update.py`.
-3. **Open your operating system below.** Copy each command into the terminal and press **Enter**. Wait for each command to finish before running the next.
+1. **Choose New search.** Try a keyword like `Engineer`. Leave the location blank for your first search.
+2. **Open Jobs.** Select a listing, review the source and change the stage to **Saved**. Add a reminder in Notes.
+3. **Come back to Insights.** Compare your application stages and see which sources found the jobs.
 
-<details>
-<summary><strong>🪟 Windows &nbsp; · &nbsp; Open the PowerShell instructions</strong></summary>
+**Curious first?** Open the downloaded demo HTML in a browser. Explore twelve fictional jobs. Your edits disappear when you refresh. Live search, scheduled checks, Telegram and exports require the installed or self-hosted app.
 
-In File Explorer, click the folder’s address bar, type **powershell** and press **Enter**.
+## What can I do?
 
-**Set up once** — these commands create a project-only Python environment, install the Excel library and run two offline tests.
-
-```powershell
-py -3 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m unittest -v
-```
-
-If Windows doesn’t recognize `py`, use `python -m venv .venv` for the first command.
-
-**Look for `OK`**, then check the selected search and run it.
-
-```powershell
-.\.venv\Scripts\python.exe run_update.py --profile-info
-.\.venv\Scripts\python.exe -X utf8 run_update.py
-```
-
-**Next time**, open PowerShell in this same folder and repeat just the last command.
-
-</details>
-
-<details>
-<summary><strong>🍎 macOS &nbsp; / &nbsp; 🐧 Linux &nbsp; · &nbsp; Open the Terminal instructions</strong></summary>
-
-Open Terminal, type `cd ` including the space, drag the extracted folder into the window and press **Enter**.
-
-**Set up once** — create a project-only Python environment, install the Excel library and run two offline tests.
-
-```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -m unittest -v
-```
-
-**Look for `OK`**, then check the selected search and run it.
-
-```sh
-.venv/bin/python run_update.py --profile-info
-.venv/bin/python -X utf8 run_update.py
-```
-
-**Next time**, return to this directory and repeat just the last command.
-
-</details>
-
-> [!TIP]
-> The tests use fictional jobs. The live search begins when you run `run_update.py`. Wait for the final job counts. Seeing “Telegram disabled or not configured” is fine. If you get stuck, use the [troubleshooting guide](docs/SETUP.md#troubleshooting).
-
-## Read your results
-
-After a successful starter search, open **data → jobs-Data_Analyst → Data_Analyst_MASTER.xlsx** in Excel or a compatible spreadsheet app. Select the **All Jobs** tab at the bottom.
-
-[![Example with fictional records. The tracker fills in job details. Four peach columns hold your application progress.](docs/assets/workbook.png)](docs/assets/workbook.png)
-
-**Try this first.** Pick a job, type “Review tomorrow” in **Notes**, save and close the workbook. The tracker reads your edits before it rebuilds the file. Use the same sheet for your edits so different copies of a job don’t conflict.
-
-| When you want to… | Open |
+| Goal | Where to go |
 | --- | --- |
-| Check which jobs you applied for | **Master workbook** → All Jobs → Applied |
-| See new jobs from the latest run | **Daily workbook** → New Today |
-| Catch up without a spreadsheet | **latest_digest.txt** in the same folder |
+| Find a role | **New search** checks recent Jobicy and Arbeitnow listings. LinkedIn is optional. |
+| Save a lead from anywhere | **Add job** accepts a role, employer and optional posting link. |
+| Compare your skills | **Jobs → Match résumé** ranks available listing text by keyword overlap inside your browser tab. |
+| Narrow results | **Jobs** filters by role, company, location, source, stage, remote work and annual pay. |
+| Track progress | **Insights** shows stage counts, applications, offers and sources. |
+| Get alerts | **Settings** connects Telegram and lets you schedule refreshes while Scout runs. |
+| Keep a spreadsheet | **Export all to Excel** downloads a snapshot of your library, including notes. |
 
-The daily file is a snapshot. **Save your edits in the master workbook.** New means the tracker first saw the listing on this run. Check the employer’s posting before applying.
+> [!NOTE]
+> The dashboard and the original **Local Job Tracker** use separate storage. Existing searches, scheduled tasks and Excel files keep working. The dashboard starts empty. [Classic instructions →](docs/CLASSIC.md)
 
-## Make it yours
+## Choose your edition
 
-Suppose you want to find nursing jobs in two cities. In the project folder, copy `profile.json` and name the copy **`profile.local.json`**. Open the copy in a plain-text editor, replace its contents with the example below and save it.
+| | Best for | Start here |
+| --- | --- | --- |
+| **MC Scout desktop** | Windows users who prefer a visual dashboard | [Windows guide](docs/SCOUT.md) |
+| **MC Scout demo** | Anyone who wants to try the interface offline | [Download HTML](https://github.com/mahesh-mc9/job-tracker/releases/latest/download/MC_Scout_Demo.html) |
+| **Source or Docker** | macOS, Linux and self-hosted use | [Run from source](docs/SCOUT.md#other-platforms) |
+| **Classic** | Detailed LinkedIn searches, advanced matching rules and editable Excel workflows | [Classic setup](docs/SETUP.md) |
 
-```json
-{
-  "name": "Nursing Canada",
-  "search": {
-    "keywords": ["Registered Nurse", "Clinic Nurse"],
-    "deep_locations": ["Toronto", "Ottawa"],
-    "max_pages": 2,
-    "workers": 2,
-    "req_delay": [1, 2]
-  }
-}
-```
+## Privacy and coverage
 
-- **`name`** gives this search its own folder. Pick a different name for each search history you want to keep separate.
-- **`keywords`** lists the titles or skills to search for. Keep the double quotes and commas.
-- **`deep_locations`** lists cities, regions or countries. The example searches both roles in both cities.
+Your library stays on your computer. Searches contact selected job sources. Enabling Telegram shares new listings with the chat you choose. [Read about local storage and alerts](docs/SCOUT.md#privacy-and-backups).
 
-Run the two commands starting with the settings check in your [operating system instructions](#your-first-search). You should see **profile.local.json** and **jobs-Nursing_Canada**. If you still see Data Analyst, check that the editor didn’t add `.txt` to your filename.
-
-<details>
-<summary><strong>Prefer a ready-made profile? Browse five examples</strong></summary>
-
-[Customer support](profiles/_template.json) · [Salesforce](profiles/salesforce.json) · [SAP ABAP](profiles/sap-abap.json) · [ServiceNow](profiles/servicenow.json) · [Teamcenter](profiles/teamcenter.json)
-
-Copy the contents of one example into `profile.local.json`. The technology profiles cover many regions. Start with a short location list. If you change the profession, update the [advanced matching rules](docs/MANUAL.md#advanced-matching) too.
-
-</details>
-
-## Where things live
-
-Most days you only need **profile.local.json**, **run_update.py** and **data/**. You can leave the code folders alone.
-
-| I want to… | Go to |
-| --- | --- |
-| Change a search | [profile.json](profile.json) for the starter or [profiles/](profiles/) for more examples. Edit your private copy in the top folder. |
-| Run a search | [run_update.py](run_update.py) in the top folder |
-| Find my results | **data/** on your computer after the first successful search |
-| Learn more | [Setup](docs/SETUP.md) · [Search & Excel](docs/MANUAL.md) · [Telegram](docs/TELEGRAM.md) |
-| Explore the code | [job_tracker/](job_tracker/) · [tests/](tests/) · [scripts/](scripts/) |
-
-## Build a daily routine
-
-| | Guide |
-| --- | --- |
-| **01 · Get a phone alert** | [Create your Telegram bot, find your chat and verify the destination](docs/TELEGRAM.md) |
-| **02 · Run hands-free** | [Schedule morning and evening searches](docs/SETUP.md#optional-scheduling) |
-| **03 · Refine matches** | [Group roles, adjust experience filters and track applications](docs/MANUAL.md) |
-
-The tracker normally runs once before 13:00 and once from 13:00 onward, local time. If you see “Skipping this run”, [check the reason before repeating it](docs/SETUP.md#troubleshooting).
-
-> [!IMPORTANT]
-> Workbooks can contain personal notes and contact details. If you enable Telegram, the daily workbook goes to the selected chat. Keep your bot token private and share the GitHub download link instead of zipping your working folder.
-
-LinkedIn may limit requests, change its pages or return incomplete results. Use this independent project only where permitted and respect site terms.
+[Jobicy](https://jobicy.com/jobs-rss-feed) and [Arbeitnow](https://www.arbeitnow.com/) provide recent listings. Each result links to its source. Availability varies by location, and a feed is not a complete job index. LinkedIn may block requests or change its pages. Use sources only where permitted. Check salary, location and eligibility with the employer.
 
 ---
 
-<div align="center">
-
-[Report a problem](https://github.com/mahesh-mc9/job-tracker/issues) &nbsp; · &nbsp; [Contribute](docs/CONTRIBUTING.md) &nbsp; · &nbsp; [MIT license](LICENSE) &nbsp; · &nbsp; [Back to top ↑](#local-job-tracker)
-
-</div>
+[Report an issue](https://github.com/mahesh-mc9/job-tracker/issues) &nbsp; · &nbsp; [Contributing](docs/CONTRIBUTING.md) &nbsp; · &nbsp; [MIT license](LICENSE) &nbsp; · &nbsp; [Third-party notices](THIRD_PARTY_NOTICES.txt)

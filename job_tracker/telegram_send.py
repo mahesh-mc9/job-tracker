@@ -109,8 +109,9 @@ def check():
     return True, f"bot @{bot} -> chat '{c.get('title') or c.get('id')}' ({c.get('type')})"
 
 
-def send_document(path, caption=""):
-    cfg = load_config()
+def send_document(path, caption="", *, cfg=None):
+    if cfg is None:
+        cfg = load_config()
     if not cfg or cfg.get("enabled") is not True:
         return False, DISABLED
     if not os.path.exists(path):
