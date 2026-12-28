@@ -1,0 +1,26 @@
+name: Release checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest -v
+      - run: python scripts/build_demo.py
+      - run: node --check scout/web/app.js
+      - name: Start isolated Docker Compose project
+        run: docker compose up --build --wait --wait-timeout 90
+      - name: Verify Docker storage and session isolation
+        run: python scripts/check_container.py
+      - if: always()
+        run: docker compose down --volumes

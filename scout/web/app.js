@@ -219,7 +219,7 @@ function render() {
     content = `<div class="panel"><h2>Search & refresh</h2><h3>${esc(state.roles || "No saved search")}</h3><p>${esc(state.places || "Any location")} · ${esc(state.sources.join(", "))}</p>
  <p>${state.hours ? "Every " + state.hours + " hours while Scout runs." : "Automatic refresh is off."} A new search replaces your schedule and keeps previous jobs.</p>
  <div class="actions"><button data-search>Edit search</button>${state.hours ? "<button data-pause>Pause refresh</button>" : ""}</div></div>
- <div class="panel"><h2>Telegram</h2><p>${state.alerts ? "Connected. New jobs are sent after each search." : "Send a workbook with new listings to a private chat."}</p>
+ <div class="panel"><h2>Telegram</h2><p>${state.alerts ? "Connected. Only new listings are sent. If delivery fails, check bot permissions and reconnect." : "Send a workbook with new listings to a private chat."}</p>
  <button data-alert>${state.alerts ? "Disconnect" : "Connect Telegram"}</button></div>
  <div class="panel"><h2>Local workspace</h2><p>Saved on this computer, separate from legacy Excel files. Closing the tab keeps Scout running. Use Quit Scout to stop refreshes on desktop.</p>${actions}</div>`;
   }
@@ -349,15 +349,37 @@ async function telegram() {
     `<p>1. Open <a href="https://t.me/BotFather" target="_blank" rel="noreferrer">@BotFather</a> and send /newbot. Keep its token private.</p>
  <p>2. Open your new bot and send /start.</p>${field("token", "Bot token", "", 'type="password" autocomplete="off" required')}
  <button type="button" id="find">Find chats</button>
- <label>3. Confirm the destination<select name="chat" required id="chats"><option value="">Find chats first</option></select></label>
- <p>New listings will be delivered after searches. Your token is saved in your local workspace in plain text. Only use a trusted computer.</p>`,
+ <label>3. Confirm the destination<select name="chat" id="chats"><option value="">Choose a recent chat</option></select></label>
+ <details><summary>Can't find your chat?</summary>
+ <p>Send /start to your bot, then try again. For groups, allow the bot to attach files. You can also paste a known numeric ID, including the minus sign.</p>
+ ${field("manual", "Chat ID (optional)", "", "placeholder='-123456789'")}</details>
+ <p>No message is sent during setup. After confirmation, new listings go to the chosen chat. Scout saves the token separately in plain text on this computer.</p>`,
     async (d) => {
-      await api("telegram", d);
+      if (d.manual.trim() && d.chat) throw Error("Use a recent chat or a manual ID, not both.");
+      const target = { token: d.token, chat: d.manual.trim() || d.chat };
+      const verified = await api("telegram", { ...target, preview: true });
+      if (
+        !confirm(
+          "Enable future workbook deliveries to " +
+            verified.destination +
+            " (" +
+            verified.type +
+            ", " +
+            verified.id +
+            ")?",
+        )
+      ) {
+        throw Error("No change made. Check the selected destination.");
+      }
+      await api("telegram", { ...target, chat: verified.id });
       state = await api("state");
       notify("Telegram connected");
     },
     "Verify & enable",
   );
+  $("#form").elements.token.oninput = () => {
+    $("#chats").innerHTML = '<option value="">Choose a recent chat</option>';
+  };
   $("#find").onclick = async () => {
     try {
       const { chats } = await api("telegram", {
@@ -459,7 +481,13 @@ async function refresh() {
       if (!demo) render();
     }
   } catch (e) {
-    notify("Reopen MC Scout from the launcher to reconnect.");
+    if (!state) {
+      $("header").hidden = true;
+      $("aside").hidden = true;
+      $("#content").innerHTML =
+        '<div class="panel"><h2>Reopen your workspace</h2><p>This link is missing its key or the app has restarted. On Windows, open MC Scout from Start. For Docker, use the current link from the command below.</p><code>docker compose exec scout python -m scout.launch_url</code></div>';
+      clearInterval(poll);
+    } else notify("Reopen MC Scout from the launcher to reconnect.");
   }
 }
 refresh();

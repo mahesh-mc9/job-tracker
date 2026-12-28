@@ -10,7 +10,7 @@
 2. Open **MC_Scout_Setup.exe**. Scout copies itself to your user account, creates a Start menu shortcut and opens the dashboard in a browser tab.
 3. Choose **Try demo** to practice with fictional jobs. Choose **Exit demo** to return to your own workspace.
 
-**Next time**, open **MC Scout** from Start. Closing the tab leaves the app running. Choose **Quit Scout** to stop the local server. To update, quit before opening a newer installer.
+**Next time**, open **MC Scout** from Start. Closing the tab leaves the app running. Choose **Quit Scout** to stop the local server. To update, choose **Quit Scout** before opening a newer installer. If an older release is still running, the installer may reopen it instead of updating. Check the version at the bottom of the desktop sidebar.
 
 <details>
 <summary><strong>Check a download or resolve a launch issue</strong></summary>
@@ -60,15 +60,15 @@ Choose **New search → Refresh** and pick 6, 12 or 24 hours. The most recent se
 
 1. In Telegram, open [@BotFather](https://t.me/BotFather), send `/newbot` and follow the prompts.
 2. Open the new bot in a private chat and send `/start`.
-3. In Scout, open **Settings → Connect Telegram**. Paste the token and select **Find chats**.
-4. Check the destination carefully, then choose **Verify & enable**. The check sends no message. A future search with new listings sends an Excel file of those new jobs.
+3. In Scout, open **Settings → Connect Telegram**. Paste the token and select **Find chats**. If the bot cannot see recent messages, expand **Can’t find your chat?** and paste the numeric chat ID instead. Keep any leading minus sign.
+4. Choose **Verify & enable**. Read the chat name, type and ID shown in the confirmation, then accept only if they match the intended destination. The check sends no message. A future search with new listings sends an Excel file of those new jobs.
 
 The search summary reports delivery problems. Check attachment permissions if verification succeeds but uploads fail. **Disconnect** removes the saved token. Revoke exposed tokens in BotFather.
 
 ## Privacy and backups
 
 - On Windows, your dashboard lives in **%LOCALAPPDATA%\MC Scout**. Paste that path in File Explorer. Other source installations use **~/MC Scout** when LOCALAPPDATA is unset.
-- Quit Scout and copy **workspace.json** to a private backup location. It contains your jobs, notes, search settings and any enabled Telegram bot token in plain text. Never publish it. Restoring this file replaces the whole workspace.
+- Quit Scout and copy **workspace.json** to a private backup location. It contains your jobs, notes and search settings. Never publish it. Restoring it replaces the job history. Starting in v1.0.1 the app moves Telegram credentials to **telegram.local.json** in the same folder. This file contains a plain-text token. Keep it private and reconnect manually on a new machine. Earlier backups may still include tokens.
 - Keep the launcher URL and session file private. Dashboard access uses a temporary key. Sharing the URL from startup can give another local user access.
 - To uninstall, quit Scout, back up your workspace, then remove its Start menu shortcut and installed application folder. Deleting the folder also deletes local history.
 
@@ -93,11 +93,11 @@ The dashboard uses the same forms as the Windows build. Add `--port 8766` to sel
 With Docker Compose installed, use these commands from the project root.
 
 ```sh
-docker compose up -d --build
-docker compose logs scout
+docker compose up -d --build --wait
+docker compose exec scout python -m scout.launch_url
 ```
 
-Open the local URL printed in the logs. Its session key changes after a restart. Keep logs private. The Compose file publishes only to 127.0.0.1. Keep the container off public networks. The named volume stores jobs and credentials. Stop with `docker compose down`. Removing the volume erases the workspace.
+Open the private URL printed by the second command. Run that command again after each restart to get a fresh key. Keep the URL private. The Compose file publishes only to 127.0.0.1. Keep the container off public networks. The named volume stores jobs and credentials across container replacements. Use **docker compose ps** to check the health status. Stop with `docker compose down`. Removing the volume erases the workspace.
 
 </details>
 

@@ -66,7 +66,7 @@ class Handler(BaseHTTPRequestHandler):
                     if self.path == "/pause":
                         space.data["hours"] = 0
                     elif self.path == "/disconnect":
-                        space.data["telegram"] = {}
+                        space.disconnect()
                     else:
                         space.data["jobs"].pop(args["id"])
                     space.save()
@@ -128,6 +128,12 @@ def main():
         http = server(home, args.port, args.container)
     except OSError:
         if not args.headless and session.exists():
+            if getattr(sys, "frozen", False) and sys.platform == "win32" and not args.home and (
+                    Path(sys.executable).resolve() != (home / "MC Scout.exe").resolve()):
+                import ctypes
+                ctypes.windll.user32.MessageBoxW(
+                    0, "MC Scout is already running. Choose Quit Scout in the open app, "
+                    "then run this installer again to update.", "MC Scout", 64)
             key = session.read_text().strip()
             webbrowser.open(f"http://127.0.0.1:{args.port}/#{key}")
             return
@@ -135,9 +141,13 @@ def main():
     if getattr(sys, "frozen", False) and sys.platform == "win32" and not args.headless and not args.home:
         install(home)
     url = f"http://127.0.0.1:{http.server_port}/#{http.key}"
-    session.write_text(http.key)
+    session.unlink(missing_ok=True)
+    with os.fdopen(os.open(session, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w") as handle:
+        handle.write(http.key)
     if not args.headless:
         webbrowser.open(url)
+    elif args.container:
+        print("MC Scout ready. Run docker compose exec scout python -m scout.launch_url", flush=True)
     elif sys.stdout:
         print(url, flush=True)
     stop = threading.Event()

@@ -9,4 +9,5 @@ COPY scout_app.py LICENSE ./
 USER scout
 VOLUME /data
 EXPOSE 8765
+HEALTHCHECK --interval=10s --timeout=4s --start-period=5s --retries=3 CMD ["python", "-m", "scout.launch_url", "--check"]
 CMD ["python", "-u", "scout_app.py", "--container", "--headless", "--home", "/data"]

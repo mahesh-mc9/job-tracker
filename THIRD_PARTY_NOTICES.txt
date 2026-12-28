@@ -1,4 +1,4 @@
-MC Scout v1.0.0 | Windows runtime notices
+MC Scout v1.0.1 | Windows runtime notices
 Python 3.13, openpyxl 3.1.5, et_xmlfile 2.0.0, PyInstaller 6.22.3 bootloader
 https://pyinstaller.org/en/stable/license.html
 

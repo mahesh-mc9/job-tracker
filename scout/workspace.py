@@ -30,16 +30,17 @@ def export(rows):
     columns = ("Role", "Company", "Location", "Stage", "Applied", "Source", "Remote",
                "Annual pay estimate", "Currency", "Link", "Notes", "First seen")
     ws.append(columns)
-    for job in rows:
+    for index, job in enumerate(rows, 2):
         ws.append([job["title"], job["company"], job["location"], job["stage"],
                    job.get("applied", ""), job["source"], "Yes" if job["remote"] else "",
                    job["pay"] or "", job["currency"], job["url"], job.get("notes", ""), job["seen"]])
-        for cell in ws[ws.max_row]:
+        for col in range(1, len(columns) + 1):
+            cell = ws.cell(index, col)
             if isinstance(cell.value, str):
                 cell.data_type = "s"
         if job["url"].startswith("https://"):
-            ws.cell(ws.max_row, 10).hyperlink = job["url"]
-            ws.cell(ws.max_row, 10).style = "Hyperlink"
+            ws.cell(index, 10).hyperlink = job["url"]
+            ws.cell(index, 10).style = "Hyperlink"
     for i, cell in enumerate(ws[1], 1):
         cell.font = Font(bold=True, color="FFFFFF")
         cell.fill = PatternFill("solid", fgColor="153847")
@@ -63,20 +64,45 @@ class Workspace:
         self.lock = threading.RLock()
         self.busy = False
         self.data = dict(jobs={}, roles="", places="", sources=["Jobicy", "Arbeitnow"],
-                         hours=0, last="", report="", telegram={})
+                         hours=0, last="", report="")
         if self.path.exists():
             self.data.update(json.loads(self.path.read_text(encoding="utf8")))
+            if self.data["report"] == "Searching…":
+                self.data["report"] = "Search interrupted. Start a new search to refresh."
+        # Keep the bot token out of portable workspace backups, including after upgrades.
+        self.credentials = self.home / "telegram.local.json"
+        legacy = self.data.pop("telegram", {})
+        self.telegram_config = {}
+        if self.credentials.exists():
+            self.telegram_config = json.loads(self.credentials.read_text(encoding="utf8"))
+        elif legacy:
+            self.write_private(self.credentials, legacy)
+            self.telegram_config = legacy
+        if legacy:
+            self.save()
 
     def save(self):
-        with tempfile.NamedTemporaryFile(dir=self.home, mode="w", encoding="utf8", delete=False) as f:
-            json.dump(self.data, f, ensure_ascii=False)
-        os.replace(f.name, self.path)
+        self.write_private(self.path, self.data)
+
+    def write_private(self, path, data):
+        temp = tempfile.NamedTemporaryFile(dir=self.home, mode="w", encoding="utf8", delete=False)
+        try:
+            with temp:
+                json.dump(data, temp, ensure_ascii=False)
+            os.replace(temp.name, path)
+        finally:
+            Path(temp.name).unlink(missing_ok=True)
+
+    def disconnect(self):
+        with self.lock:
+            self.credentials.unlink(missing_ok=True)
+            self.telegram_config = {}
 
     def public(self):
         with self.lock:
             out = {k: v for k, v in self.data.items() if k not in ("jobs", "telegram")}
             return dict(out, busy=self.busy, jobs=list(self.data["jobs"].values()),
-                        alerts=bool(self.data["telegram"]))
+                        alerts=bool(self.telegram_config))
 
     def start(self, args):
         roles, places = terms(args["roles"]), terms(args["places"])
@@ -121,14 +147,14 @@ class Workspace:
                     else:
                         existing[key] = row
                 messages.insert(0, f"{len(new)} new")
-                cfg = self.data["telegram"]
+                cfg = self.telegram_config
                 self.save()
-            if new and cfg:
+            if new and cfg and cfg is self.telegram_config:
                 with tempfile.TemporaryDirectory() as tmp:
                     path = Path(tmp) / "MC_Scout_New.xlsx"
                     path.write_bytes(export(new))
                     ok, _ = telegram_send.send_document(str(path), f"MC Scout · {len(new)} new jobs", cfg=cfg)
-                    messages.append("Telegram sent" if ok else "Telegram delivery failed")
+                    messages.append("Telegram sent" if ok else "Telegram delivery failed. Check bot permissions in Settings. Jobs saved locally.")
         except Exception:
             messages.append("Update incomplete. Check storage and connection.")
         finally:
@@ -183,10 +209,18 @@ class Workspace:
             if not chats:
                 raise ValueError("No recent chats. Send /start to the bot, check the token and retry.")
             return {"chats": chats}
-        chat = telegram_send._get(token, "getChat", {"chat_id": args["chat"]})
+        destination = str(args.get("chat", "")).strip()
+        if not re.fullmatch(r"-?[0-9]+", destination):
+            raise ValueError("Choose a chat or enter its numeric chat ID.")
+        chat = telegram_send._get(token, "getChat", {"chat_id": destination})
         if not chat.get("ok"):
             raise ValueError("Telegram could not verify the chat.")
+        info = chat["result"]
+        if args.get("preview"):
+            return {"destination": info.get("title") or info.get("first_name") or "Chat",
+                    "type": info.get("type", "chat"), "id": str(info["id"])}
         with self.lock:
-            self.data["telegram"] = dict(bot_token=token, chat_id=chat["result"]["id"], enabled=True)
-            self.save()
+            cfg = dict(bot_token=token, chat_id=chat["result"]["id"], enabled=True)
+            self.write_private(self.credentials, cfg)
+            self.telegram_config = cfg
         return {"ok": True}
